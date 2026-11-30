@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 from .playtest import play
-from .provider import complete, unbox, with_images, write_json
+from .provider import structured_call, with_images, write_json
 
 DIMENSIONS = ("playability", "stability", "visual_quality", "interaction_feedback")
 SELF_REVIEW = """Review your generated game as a player. Rate overall reference attainment from 0 to 100.
@@ -43,11 +43,20 @@ def human_input(mode, data):
 
 def visual_feedback(previous, model, task):
     folder = previous / "playtest"
-    trace = play(previous / "index.html", folder, model, task["rounds"][0]["prompt"])
+    trace = play(previous / "index.html", folder, model, task["title"])
     # The controller's model metadata is kept on disk. Only observations go to the reviewer.
     observations = {k: trace[k] for k in ("actions", "initial_text", "final_text", "page_errors")}
     images = [folder / name for name in trace["frames"]]
     return json.dumps(observations, ensure_ascii=False), images
+
+
+def validate_review(review):
+    if not isinstance(review, dict):
+        raise ValueError("the review must be a JSON object")
+    validate_scores(review)
+    if not isinstance(review.get("feedback"), str) or not review["feedback"].strip():
+        raise ValueError("the review needs written feedback")
+    return {key: review[key] for key in ("overall", *DIMENSIONS, "feedback")}
 
 
 def self_review(previous, model, task):
@@ -55,12 +64,11 @@ def self_review(previous, model, task):
     if path.is_file():
         return read(path)
     observations, images = visual_feedback(previous, model, task)
-    result, call = complete(model, SELF_REVIEW, with_images(task["rounds"][0]["prompt"] + "\n" + observations, images))
-    review = json.loads(unbox(result))
-    validate_scores(review)
-    if not isinstance(review.get("feedback"), str) or not review["feedback"].strip():
-        raise ValueError("The self-review needs written feedback.")
-    review = {key: review[key] for key in ("overall", *DIMENSIONS, "feedback")}
+    context = ("Review the game in the screenshots. Read-only task and playtest observations follow.\n"
+               + json.dumps({"task": task["rounds"][0]["prompt"], "playtest": json.loads(observations)}, ensure_ascii=False)
+               + "\nReturn only the score and feedback JSON for this version.")
+    review, call = structured_call(model, SELF_REVIEW, with_images(context, images),
+                                   previous, "self-review", validate_review)
     write_json(path, {"review": review, "call": call})
     return read(path)
 
