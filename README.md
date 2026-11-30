@@ -45,7 +45,9 @@ Sign in to the benchmark, generate a game in the desk, then select its finished 
 | Base Qwen GRA | Runs Qwen3.5-35B-A3B locally on the same replay |
 | Trained GRA | Loads the published AAAWorld LoRA adapter on the same Qwen base |
 
-The [scoring guide](scoring/README.md) covers recording, frame sampling, H0/H1/H2, individual judgments and aggregation. The [model card](https://huggingface.co/Lance1573/AAAWorld-GRA-35B-A3B) includes loading instructions.
+The [scoring guide](scoring/README.md) covers recording, frame sampling, H0/H1/H2, individual judgments and aggregation. For autonomous review, the [live GRA runner](scoring/live.md) lets the reviewer request additional play, inspect frames and score the game in Chromium. The [model card](https://huggingface.co/Lance1573/AAAWorld-GRA-35B-A3B) includes loading instructions.
+
+[Compare a generator on the three GameGen leaderboards](scoring/ladder.md)
 
 ## Licenses
 

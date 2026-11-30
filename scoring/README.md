@@ -2,6 +2,8 @@
 
 Run the commands below from the repository root. Auto evaluates the playable build. The three GRA backends score a saved playthrough of that build against the original task and reference game.
 
+[Run the three-reviewer GameGen leaderboard pipeline](ladder.md)
+
 ## Auto
 
 Install Node.js 20+, an authenticated Codex CLI and Chromium.
@@ -56,3 +58,5 @@ Use `--wire chat --base-url https://your-provider.example/v1` for another compat
 H0 reads all frames once. H1 first reads eight frames, writes up to 96 tokens of memory, then reads the remaining eight. H2 initially sees four evenly spaced frames and can revisit frames, compare two views, crop a region or write memory. The initial local budget is 4,096 image tokens, 32,768 prompt tokens and 384 output tokens in total, with at most eight calls in H2. The optional H2 terminal readout gives a failed scoring episode one additional greedy call of at most 384 output tokens using previously seen evidence. Its usage is recorded separately.
 
 Each result records validity, overall score (0–100), four experience tiers (0–4), checklist booleans and a recommendation flag. The local scorer keeps the frozen parser’s support for task-specific checklist keys. The frontier comparison uses the four checklist IDs in the prompt. Invalid output is retained and causes a nonzero exit. For multiple playthroughs per game version, put one JSON object per line in a manifest with `instance_id` and a `result` path relative to the manifest. `python3 -m scoring.aggregate --manifest reviews/index.jsonl --output reviews/summary.json` averages valid replays per version, reports coverage, and averages available versions with equal weight.
+
+For the real-browser protocol, run [live GRA](live.md). It pairs the base or trained reviewer with a fixed player and records their actions and observations.

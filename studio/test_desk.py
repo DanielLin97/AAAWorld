@@ -60,6 +60,7 @@ class DeskFlow(unittest.TestCase):
                 with self.assertRaises(HTTPError) as denied:
                     request("runs", who="")
                 self.assertEqual(denied.exception.code, 401)
+                denied.exception.close()
                 task = TASKS[0]["id"]
                 result = request("runs", dict(task=task, model="fixture", provider="OpenRouter", key="fixture", mode="hitl-dev"))
                 rid = result["id"]
@@ -81,10 +82,12 @@ class DeskFlow(unittest.TestCase):
                 with self.assertRaises(HTTPError) as denied:
                     request(path + "/preview", who="bob")
                 self.assertEqual(denied.exception.code, 404)
+                denied.exception.close()
                 body = {"accounts":["alice"], "extra":2, "annotations":6}
                 with self.assertRaises(HTTPError) as denied:
                     request(path + "/apply", dict(body, html="replacement"))
                 self.assertEqual(denied.exception.code, 400)
+                denied.exception.close()
                 with ThreadPoolExecutor(2) as workers:
                     receipts = list(workers.map(lambda _: request(path + "/apply", body), range(2)))
                 self.assertEqual(receipts[0], receipts[1])
