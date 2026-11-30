@@ -2,7 +2,7 @@
 
 A high-level reviewer can request more play or revisit evidence before scoring. A fixed player chooses the keyboard and mouse input for each half-second of play. Each evaluation opens a fresh local Chromium session and saves screenshots, input decisions, reviewer calls and the final judgment.
 
-From the repository root, install the [local GRA dependencies](requirements-local.txt) and Chromium. Use a Linux CUDA host with sufficient BF16 GPU memory.
+From the repository root, install the [local GRA dependencies](requirements-local.txt) and Chromium. A CUDA host with sufficient BF16 memory is recommended for interactive runs.
 
 ```sh
 python3 -m pip install -r scoring/requirements-local.txt

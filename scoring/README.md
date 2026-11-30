@@ -41,7 +41,7 @@ GRA_BASE_URL=https://openrouter.ai/api/v1 python3 -m scoring.gra frontier \
   --model openai/gpt-6-astra --wire chat --reasoning high \
   --replay reviews/frames/replay.json --output reviews/frontier.json
 
-# Linux, CUDA and sufficient BF16 GPU memory are required for the 35B model.
+# Use a GPU with enough memory for the BF16 weights, or pass --device cpu on a high-memory host.
 python3 -m pip install -r scoring/requirements-local.txt
 python3 -m scoring.gra qwen --harness h2 --terminal \
   --replay reviews/frames/replay.json --output reviews/qwen.json
