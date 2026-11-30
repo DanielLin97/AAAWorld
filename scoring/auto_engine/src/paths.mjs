@@ -8,3 +8,4 @@ export const modelSchemaPath = path.join(projectRoot, "schemas", "model-evaluati
 export const mcpToolBudgetProxyPath = path.join(projectRoot, "src", "mcp-tool-budget-proxy.mjs");
 export const playwrightMcpCliPath = path.join(projectRoot, "node_modules", "@playwright", "mcp", "cli.js");
 export const threeModulePath = path.join(path.dirname(createRequire(import.meta.url).resolve("three")), "three.module.js");
+export const promptTemplatePath = path.join(projectRoot, "instructions.txt");
