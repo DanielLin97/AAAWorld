@@ -2,8 +2,6 @@
 
 Run the commands below from the repository root. Auto evaluates the playable build. The three GRA backends score a saved playthrough of that build against the original task and reference game.
 
-[Run the three-reviewer GameGen leaderboard pipeline](ladder.md)
-
 ## Auto
 
 Install Node.js 20+, an authenticated Codex CLI and Chromium.

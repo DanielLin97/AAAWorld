@@ -47,8 +47,6 @@ Sign in to the benchmark, generate a game in the desk, then select its finished 
 
 The [scoring guide](scoring/README.md) covers recording, frame sampling, H0/H1/H2, individual judgments and aggregation. For autonomous review, the [live GRA runner](scoring/live.md) lets the reviewer request additional play, inspect frames and score the game in Chromium. The [model card](https://huggingface.co/Lance1573/AAAWorld-GRA-35B-A3B) includes loading instructions.
 
-[Compare a generator on the three GameGen leaderboards](scoring/ladder.md)
-
 ## Licenses
 
 Project code is available under [Apache 2.0](LICENSE). The open-set prompt collection is available under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The bundled Three.js library retains its [MIT license](generation/vendor/THREE-LICENSE.txt). Referenced game titles belong to their respective owners.
