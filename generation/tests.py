@@ -10,6 +10,7 @@ from generation.runner import advance, start, tasks
 from generation.provider import ProviderResponseError, complete, structured_call, validated_json
 from generation.playtest import validate_plan
 from io import BytesIO
+from importlib.util import find_spec
 
 
 class TrajectoryTests(unittest.TestCase):
@@ -110,6 +111,58 @@ class StructuredCalls(unittest.TestCase):
                 structured_call("vision", "Review", [], self.root, "self-review", validate_plan)
         self.assertEqual(chat.call_count, 2)
         self.assertEqual([read(f)["layer"] for f in self.root.glob("*failure*")], ["provider", "provider"])
+
+
+@unittest.skipUnless(find_spec("playwright"), "requires Playwright and Chromium")
+class PlaytestEvidence(unittest.TestCase):
+    def test_missing_final_observations_reach_reviewer(self):
+        from playwright.sync_api import Locator, Mouse, Page, TimeoutError as BrowserTimeout
+        from generation.feedback import self_review
+        game = """<html><button onclick="throw Error('visible game error')">Play</button></html>"""
+        timeouts = []
+        screenshot = Page.screenshot
+        inner_text = Locator.inner_text
+        reads = []
+
+        def capture(page, **options):
+            timeouts.append(options["timeout"])
+            if len(timeouts) > 1:
+                raise BrowserTimeout("test final screenshot timeout")
+            return screenshot(page, **options)
+
+        def read_text(locator, **options):
+            reads.append(True)
+            if len(reads) > 1:
+                raise BrowserTimeout("test final DOM timeout")
+            return inner_text(locator, **options)
+
+        review = {"overall": 20, **dict.fromkeys(DIMENSIONS, 1), "feedback": "Only the menu was observed."}
+        def respond(model, system, content, **opts):
+            if system.startswith("You are playing"):
+                return '{"actions":[{"click":[25,18]},{"move":[90,80]}]}', {"model": model}
+            self.assertEqual(len(content), 2)  # instruction + the single available frame
+            self.assertIn("final_capture", content[0]["text"])
+            self.assertIn("test final DOM timeout", content[0]["text"])
+            self.assertIn("visible game error", content[0]["text"])
+            return json.dumps(review), {"model": model}
+
+        with tempfile.TemporaryDirectory() as temp, patch.object(Page, "screenshot", capture), \
+                patch.object(Locator, "inner_text", read_text), \
+                patch.object(Mouse, "move", side_effect=BrowserTimeout("test incomplete move")), \
+                patch("generation.provider.complete", side_effect=respond):
+            out = Path(temp)
+            (out / "index.html").write_text(game)
+            result = self_review(out, "vision", {"title":"Reference", "rounds":[{"prompt":"Build a game"}]})
+            trace = read(out / "playtest/trace.json")
+            self.assertEqual(result["review"], review)
+            self.assertEqual(timeouts, [15000, 45000])
+            self.assertEqual(trace["actions"], [{"click":[25,18]}])
+            self.assertEqual(trace["frame_observations"], [{"frame":0,"stage":"launch","completed_actions":0}])
+            self.assertEqual(trace["frames"], ["frame-0.jpg"])
+            self.assertIsNone(trace["final_text"])
+            self.assertEqual([e["stage"] for e in trace["observation_errors"]],
+                             ["interaction", "final_capture", "final_text"])
+            self.assertEqual(trace["observation_errors"][0]["attempted_action"], {"move":[90,80]})
 
 
 if __name__ == "__main__":

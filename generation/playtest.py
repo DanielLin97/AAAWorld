@@ -42,6 +42,7 @@ def validate_plan(data):
 def play(html, evidence_dir, model, reference_title):
     if (evidence_dir / "trace.json").is_file():
         return json.loads((evidence_dir / "trace.json").read_text(encoding="utf-8"))
+    from playwright.sync_api import TimeoutError as BrowserTimeout
     from playwright.sync_api import sync_playwright
     evidence_dir.mkdir(parents=True, exist_ok=True)
     capture_dir = (Path(mkdtemp(prefix="retry-", dir=evidence_dir))
@@ -49,6 +50,8 @@ def play(html, evidence_dir, model, reference_title):
     errors = []
     frames = []
     actions = []
+    frame_observations = []
+    observation_errors = []
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv("AAAWORLD_CHROMIUM") or None)
         context = browser.new_context(viewport={"width": WIDTH, "height": HEIGHT},
@@ -66,38 +69,63 @@ def play(html, evidence_dir, model, reference_title):
         page.goto(GAME_URL, wait_until="domcontentloaded")
         page.wait_for_timeout(800)
 
-        def capture():
+        def record_timeout(stage, exc, attempted=None):
+            issue = {"stage": stage, "completed_actions": len(actions), "error": str(exc)[:700]}
+            if attempted is not None:
+                issue["attempted_action"] = attempted
+            observation_errors.append(issue)
+
+        def capture(stage):
             name = str((capture_dir / f"frame-{len(frames)}.jpg").relative_to(evidence_dir))
-            page.screenshot(path=str(evidence_dir / name), type="jpeg", quality=74, timeout=15000)
+            try:
+                page.screenshot(path=str(evidence_dir / name), type="jpeg", quality=74,
+                                timeout=15000 if stage == "launch" else 45000)
+            except BrowserTimeout as exc:
+                if stage == "launch":
+                    raise
+                record_timeout(stage, exc)
+                return
+            frame_observations.append({"frame": len(frames), "stage": stage, "completed_actions": len(actions)})
             frames.append(name)
 
-        capture()
-        visible = page.locator("body").inner_text(timeout=3000)[:1600]
+        def visible_text(stage):
+            try:
+                return page.locator("body").inner_text(timeout=3000)[:1600]
+            except BrowserTimeout as exc:
+                record_timeout(stage, exc)
+                return None
+
+        capture("launch")
+        visible = visible_text("initial_text")
         context_text = ("The game already exists. Play the pictured screen. Reference title and visible UI are read-only observations.\n"
                         + json.dumps({"reference_title": reference_title, "visible_ui": visible}, ensure_ascii=False)
                         + '\nReturn only {"actions":[...]} to play the current screen.')
         steps, call = structured_call(model, CONTROLLER, with_images(context_text, [evidence_dir / frames[0]]),
                                       capture_dir, "controller", validate_plan)
         for step in steps:
-            if "click" in step or "move" in step:
-                op = "click" if "click" in step else "move"
-                x, y = step[op]
-                getattr(page.mouse, op)(max(0, min(WIDTH - 1, int(x))), max(0, min(HEIGHT - 1, int(y))))
-            elif "keys" in step:
-                keys = step["keys"]
-                for key in keys:
-                    page.keyboard.down(key)
-                page.wait_for_timeout(max(50, min(2000, int(step.get("ms", 500)))))
-                for key in reversed(keys):
-                    page.keyboard.up(key)
+            try:
+                if "click" in step or "move" in step:
+                    op = "click" if "click" in step else "move"
+                    x, y = step[op]
+                    getattr(page.mouse, op)(max(0, min(WIDTH - 1, int(x))), max(0, min(HEIGHT - 1, int(y))))
+                elif "keys" in step:
+                    keys = step["keys"]
+                    for key in keys:
+                        page.keyboard.down(key)
+                    page.wait_for_timeout(max(50, min(2000, int(step.get("ms", 500)))))
+                    for key in reversed(keys):
+                        page.keyboard.up(key)
+            except BrowserTimeout as exc:
+                record_timeout("interaction", exc, step)
+                break
             actions.append(step)
             page.wait_for_timeout(300)
             if len(actions) == 2:
-                capture()
-        capture()
-        trace = {"actions": actions, "frames": frames, "initial_text": visible,
-                 "final_text": page.locator("body").inner_text(timeout=3000)[:1600],
-                 "page_errors": errors[:8], "controller_call": call}
+                capture("after_second_input")
+        capture("final_capture")
+        trace = {"actions": actions, "frames": frames, "frame_observations": frame_observations,
+                 "initial_text": visible, "final_text": visible_text("final_text"),
+                 "page_errors": errors[:8], "observation_errors": observation_errors, "controller_call": call}
         browser.close()
     write_json(evidence_dir / "trace.json", trace)
     return trace

@@ -12,7 +12,8 @@ SELF_REVIEW = """Review your generated game as a player. Rate overall reference 
 Rate playability, stability, visual quality and interaction/visual feedback from 0 to 4.
 Use the supplied actual playtest screenshots, controls and errors. Identify one or two concrete changes.
 Return only a JSON object with numeric overall, playability, stability, visual_quality, interaction_feedback,
-and a specific feedback string. Base feedback on what you observed."""
+and a specific feedback string. Use frame_observations to match each image to its point in play. When a capture times out,
+describe the missing observation accurately and judge only the evidence available."""
 
 
 def read(path):
@@ -46,6 +47,9 @@ def visual_feedback(previous, model, task):
     trace = play(previous / "index.html", folder, model, task["title"])
     # The controller's model metadata is kept on disk. Only observations go to the reviewer.
     observations = {k: trace[k] for k in ("actions", "initial_text", "final_text", "page_errors")}
+    for key in ("frame_observations", "observation_errors"):
+        if key in trace:
+            observations[key] = trace[key]
     images = [folder / name for name in trace["frames"]]
     return json.dumps(observations, ensure_ascii=False), images
 
