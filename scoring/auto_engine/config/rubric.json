@@ -1,0 +1,355 @@
+{
+  "rubric_version": "threejs-objective-v1",
+  "total_max_score": 100,
+  "evaluation_protocol": {
+    "viewport_width": 1280,
+    "viewport_height": 720,
+    "device_scale_factor": 1,
+    "navigation_timeout_ms_default": 15000,
+    "interactive_time_max_ms": 10000,
+    "continuous_play_min_ms": 10000,
+    "continuous_play_target_ms": 20000,
+    "resize_test_width": 960,
+    "resize_test_height": 540,
+    "rapid_input_count_min": 10,
+    "fps_sample_min_ms": 3000,
+    "fps_pass_average_min": 30,
+    "fps_sustained_low_window_ms": 1000,
+    "fps_sustained_low_threshold": 20,
+    "long_task_fail_threshold_ms": 250,
+    "visible_stall_fail_threshold_ms": 500,
+    "memory_sample_min_ms": 10000,
+    "memory_growth_fail_bytes": 26214400,
+    "memory_growth_fail_ratio": 0.5
+  },
+  "items": [
+    {
+      "id": "1.1",
+      "category": "启动与加载",
+      "name": "页面可以访问",
+      "max_score": 3,
+      "criterion": "在规定导航超时内，游戏入口返回有效页面并完成主文档加载，不出现连接失败、404 或 500 等阻断错误。",
+      "applicability": "required"
+    },
+    {
+      "id": "1.2",
+      "category": "启动与加载",
+      "name": "游戏完成初始化",
+      "max_score": 4,
+      "criterion": "页面打开后在规定初始化超时内离开持续加载或错误状态，并完成游戏运行时初始化。",
+      "applicability": "required"
+    },
+    {
+      "id": "1.3",
+      "category": "启动与加载",
+      "name": "Canvas 创建成功",
+      "max_score": 3,
+      "criterion": "页面存在可见的主游戏 Canvas，CSS 尺寸与像素缓冲区宽高均大于零并达到协议最低尺寸。",
+      "applicability": "required"
+    },
+    {
+      "id": "1.4",
+      "category": "启动与加载",
+      "name": "关键资源加载成功",
+      "max_score": 2,
+      "criterion": "模型、纹理、字体、关卡数据等维持核心玩法所需的资源均成功加载；非关键可选资源失败不直接判零。",
+      "applicability": "required"
+    },
+    {
+      "id": "1.5",
+      "category": "启动与加载",
+      "name": "无阻断性异常",
+      "max_score": 3,
+      "criterion": "初始化及进入游戏期间未出现导致游戏停止运行的未捕获 JavaScript、Promise 或 WebGL 异常。",
+      "applicability": "required"
+    },
+    {
+      "id": "2.1",
+      "category": "画面有效性",
+      "name": "画面不是空白",
+      "max_score": 5,
+      "criterion": "主 Canvas 不是持续全黑、全白、全透明或单一颜色，且不是浏览器或框架错误画面。",
+      "applicability": "required"
+    },
+    {
+      "id": "2.2",
+      "category": "画面有效性",
+      "name": "存在有效画面内容",
+      "max_score": 3,
+      "criterion": "截图中可观察到构成游戏场景、对象或界面的有效像素内容，而非仅背景色或加载占位。",
+      "applicability": "required"
+    },
+    {
+      "id": "2.3",
+      "category": "画面有效性",
+      "name": "动画正常更新",
+      "max_score": 3,
+      "criterion": "对于声明或可见设计包含持续动画的游戏，多帧采样显示画面随时间连续、合理变化，而非仅变化一帧后冻结。",
+      "applicability": "conditional"
+    },
+    {
+      "id": "2.4",
+      "category": "画面有效性",
+      "name": "渲染结果有效",
+      "max_score": 2,
+      "criterion": "摄像机、光照与场景输出保持可观察，未出现所有核心对象不可见、全屏噪点或严重渲染破损。",
+      "applicability": "required"
+    },
+    {
+      "id": "2.5",
+      "category": "画面有效性",
+      "name": "窗口缩放正常",
+      "max_score": 2,
+      "criterion": "按协议调整浏览器视口后，Canvas 与游戏内容仍完整可见，比例、裁切和交互坐标没有出现阻断性错误。",
+      "applicability": "required"
+    },
+    {
+      "id": "3.1",
+      "category": "游戏进入流程",
+      "name": "可以离开加载界面",
+      "max_score": 3,
+      "criterion": "加载完成后可自动或通过正常可见操作进入菜单或游戏状态；直接进入游戏也视为满足。",
+      "applicability": "required"
+    },
+    {
+      "id": "3.2",
+      "category": "游戏进入流程",
+      "name": "开始按钮有效",
+      "max_score": 3,
+      "criterion": "游戏存在开始、继续或同等入口时，使用 Playwright 点击后能够进入运行状态。",
+      "applicability": "conditional"
+    },
+    {
+      "id": "3.3",
+      "category": "游戏进入流程",
+      "name": "开始后状态变化",
+      "max_score": 2,
+      "criterion": "进入游戏后，画面、计时、对象状态或可交互状态出现与开始动作一致的客观变化。",
+      "applicability": "required"
+    },
+    {
+      "id": "3.4",
+      "category": "游戏进入流程",
+      "name": "无阻断性遮挡",
+      "max_score": 2,
+      "criterion": "说明、弹窗、菜单、同意框或覆盖层可以通过正常操作关闭或继续，不会永久阻止核心游戏交互。",
+      "applicability": "required"
+    },
+    {
+      "id": "4.1",
+      "category": "键盘响应",
+      "name": "主要按键有效",
+      "max_score": 5,
+      "criterion": "游戏声明的主要键盘控制经真实按下后产生对应的可观察运行结果。",
+      "applicability": "conditional"
+    },
+    {
+      "id": "4.2",
+      "category": "键盘响应",
+      "name": "不同按键结果不同",
+      "max_score": 3,
+      "criterion": "具有不同含义的方向键或动作键产生可区分且符合控制说明的结果。",
+      "applicability": "conditional"
+    },
+    {
+      "id": "4.3",
+      "category": "键盘响应",
+      "name": "松开按键有效",
+      "max_score": 2,
+      "criterion": "松开持续输入按键后，移动或动作按游戏规则停止、衰减或切换状态，不出现输入卡住。",
+      "applicability": "conditional"
+    },
+    {
+      "id": "4.4",
+      "category": "键盘响应",
+      "name": "焦点处理正常",
+      "max_score": 2,
+      "criterion": "点击游戏区域取得焦点后键盘控制有效，按键不会因焦点错误只触发页面滚动或永久失效。",
+      "applicability": "conditional"
+    },
+    {
+      "id": "5.1",
+      "category": "鼠标与触控",
+      "name": "鼠标点击有效",
+      "max_score": 3,
+      "criterion": "游戏声明或可见提供鼠标点击交互时，点击控件、对象或游戏区域产生对应结果。",
+      "applicability": "conditional"
+    },
+    {
+      "id": "5.2",
+      "category": "鼠标与触控",
+      "name": "移动或拖拽有效",
+      "max_score": 2,
+      "criterion": "游戏声明或可见提供鼠标移动、拖拽或滚轮交互时，操作产生与方向和幅度相符的变化。",
+      "applicability": "conditional"
+    },
+    {
+      "id": "5.3",
+      "category": "鼠标与触控",
+      "name": "触控操作有效",
+      "max_score": 2,
+      "criterion": "游戏明确声明支持触控或显示触控控件时，点击、滑动或虚拟按键产生对应结果。",
+      "applicability": "conditional"
+    },
+    {
+      "id": "5.4",
+      "category": "鼠标与触控",
+      "name": "交互坐标准确",
+      "max_score": 1,
+      "criterion": "指针或触控交互的视觉位置与实际触发对象一致，视口缩放后也不存在明显坐标偏移。",
+      "applicability": "conditional"
+    },
+    {
+      "id": "6.1",
+      "category": "基础试玩能力",
+      "name": "玩家或摄像机可控制",
+      "max_score": 5,
+      "criterion": "按照声明控制操作后，玩家、车辆、核心物体、选择状态或摄像机发生可测且与输入一致的变化。",
+      "applicability": "required"
+    },
+    {
+      "id": "6.2",
+      "category": "基础试玩能力",
+      "name": "可以连续操作",
+      "max_score": 4,
+      "criterion": "按协议连续试玩 10 至 30 秒期间，主要控制持续有效且游戏可以继续进行。",
+      "applicability": "required"
+    },
+    {
+      "id": "6.3",
+      "category": "基础试玩能力",
+      "name": "状态变化合理",
+      "max_score": 3,
+      "criterion": "位置、方向、速度、选中对象或其他核心状态的变化与输入及可见规则相符。",
+      "applicability": "required"
+    },
+    {
+      "id": "6.4",
+      "category": "基础试玩能力",
+      "name": "不会立即死锁",
+      "max_score": 3,
+      "criterion": "执行正常操作后，游戏不会无故卡死、永久失去响应或进入无法继续且无结束反馈的状态。",
+      "applicability": "required"
+    },
+    {
+      "id": "7.1",
+      "category": "游戏规则反馈",
+      "name": "核心动作有结果",
+      "max_score": 4,
+      "criterion": "至少一个与该游戏类型相符的核心动作会触发可观察结果，例如移动、跳跃、攻击、放置、选择、碰撞或拾取。",
+      "applicability": "required"
+    },
+    {
+      "id": "7.2",
+      "category": "游戏规则反馈",
+      "name": "数值或进度变化",
+      "max_score": 3,
+      "criterion": "游戏存在分数、生命、时间、资源、任务或关卡进度时，相关值会随有效操作或游戏事件正确变化。",
+      "applicability": "conditional"
+    },
+    {
+      "id": "7.3",
+      "category": "游戏规则反馈",
+      "name": "规则限制有效",
+      "max_score": 1,
+      "criterion": "存在边界、碰撞、冷却、资源约束或其他可见规则时，无效或非法操作受到一致限制。",
+      "applicability": "conditional"
+    },
+    {
+      "id": "7.4",
+      "category": "游戏规则反馈",
+      "name": "反馈与状态一致",
+      "max_score": 2,
+      "criterion": "画面、声音、HUD 或结束提示与可观察到的实际游戏状态变化一致，不出现相互矛盾的反馈。",
+      "applicability": "required"
+    },
+    {
+      "id": "8.1",
+      "category": "游戏循环完整性",
+      "name": "存在完整状态流程",
+      "max_score": 2,
+      "criterion": "可观察到开始、进行以及结束或阶段完成所构成的基本状态流程。",
+      "applicability": "required"
+    },
+    {
+      "id": "8.2",
+      "category": "游戏循环完整性",
+      "name": "可触发成功或失败",
+      "max_score": 2,
+      "criterion": "非明确无终局设计的游戏，可通过规则允许的操作触发胜利、失败或阶段完成条件。",
+      "applicability": "conditional"
+    },
+    {
+      "id": "8.3",
+      "category": "游戏循环完整性",
+      "name": "结束状态可识别",
+      "max_score": 2,
+      "criterion": "存在结束或阶段完成状态时，画面、文字、HUD、控制状态或其他反馈能够明确区分该状态。",
+      "applicability": "conditional"
+    },
+    {
+      "id": "8.4",
+      "category": "游戏循环完整性",
+      "name": "可以重新开始",
+      "max_score": 2,
+      "criterion": "存在结束状态或重开入口时，执行重开后位置、分数、生命、资源及关卡状态按规则重置。",
+      "applicability": "conditional"
+    },
+    {
+      "id": "9.1",
+      "category": "稳定性",
+      "name": "试玩期间无异常",
+      "max_score": 1,
+      "criterion": "完整试玩期间无未捕获异常、WebGL Context Lost 或导致功能中断的资源错误。",
+      "applicability": "required"
+    },
+    {
+      "id": "9.2",
+      "category": "稳定性",
+      "name": "快速输入不崩溃",
+      "max_score": 1,
+      "criterion": "按协议执行连续快速点击、按键或等价主要输入后，游戏不崩溃且仍可响应。",
+      "applicability": "required"
+    },
+    {
+      "id": "9.3",
+      "category": "稳定性",
+      "name": "重复运行正常",
+      "max_score": 1,
+      "criterion": "重复开始、结束、重开或重新加载后，游戏仍可进入可玩状态且核心功能保持有效。",
+      "applicability": "required"
+    },
+    {
+      "id": "9.4",
+      "category": "稳定性",
+      "name": "焦点切换正常",
+      "max_score": 1,
+      "criterion": "切换页面可见性或浏览器焦点后返回，游戏不会因输入卡住或状态损坏而无法继续。",
+      "applicability": "required"
+    },
+    {
+      "id": "10.1",
+      "category": "性能",
+      "name": "可交互时间合格",
+      "max_score": 1,
+      "criterion": "从导航开始到进入可交互游戏状态的时间不超过评测协议设定阈值。",
+      "applicability": "required"
+    },
+    {
+      "id": "10.2",
+      "category": "性能",
+      "name": "帧率达到标准",
+      "max_score": 1,
+      "criterion": "在规定设备、视口和采样时段内，运行帧率达到评测协议最低标准且不存在持续掉帧。",
+      "applicability": "required"
+    },
+    {
+      "id": "10.3",
+      "category": "性能",
+      "name": "无明显卡顿或泄漏",
+      "max_score": 1,
+      "criterion": "规定试玩时段内不存在超阈值长任务或长时间停顿，内存也未表现出持续异常增长。",
+      "applicability": "required"
+    }
+  ]
+}

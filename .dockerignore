@@ -1,0 +1,13 @@
+**
+!prompts/
+!prompts/**
+!generation/
+!generation/**
+!scoring/
+!scoring/auto.py
+!scoring/auto_engine/
+!scoring/auto_engine/**
+**/node_modules
+**/__pycache__
+!studio/
+!studio/worker.sh

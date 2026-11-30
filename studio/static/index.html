@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#102c28" />
+    <title>生成工作台 · AAAWorld</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a href="/aaaworld/" class="wordmark">AAA<span>World</span></a>
+      <nav>
+        <a href="/aaaworld/arena/">盲测试玩台</a
+        ><a href="/" id="account" target="_blank" rel="noopener">登录试玩局</a>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <p class="eyebrow">OPEN SET / GAME GENERATION</p>
+        <h1>生成工作台<span>.</span></h1>
+        <p>从公开题库生成游戏，试玩当前版本，再为原始产物申请人工标注。</p>
+      </div>
+      <aside id="notice" role="status" aria-live="polite"></aside>
+      <div class="desk">
+        <section class="brief">
+          <div class="section-head">
+            <h2>游戏题目</h2>
+            <b class="count">135 题</b>
+          </div>
+          <label for="tier">难度</label
+          ><select id="tier">
+            <option value="">全部难度</option>
+            <option>Easy</option>
+            <option>Medium</option>
+            <option>Hard</option>
+            <option>Challenge</option>
+          </select>
+          <label for="task">题目</label
+          ><select id="task"></select>
+          <div class="prompt">
+            <span id="task-tag"></span>
+            <p id="task-prompt"></p>
+          </div>
+        </section>
+        <section>
+          <h2>生成设置</h2>
+          <form id="generate">
+            <div class="two">
+              <div>
+                <label for="provider">模型服务</label
+                ><select name="provider" id="provider">
+                  <option>OpenRouter</option>
+                  <option>OpenAI</option>
+                </select>
+              </div>
+              <div>
+                <label for="model">模型 ID</label
+                ><input
+                  id="model"
+                  required
+                  maxlength="200"
+                  placeholder="服务商提供的模型名称"
+                />
+              </div>
+            </div>
+            <label for="mode">生成方式</label
+            ><select id="mode">
+              <option value="single">单轮生成</option>
+              <option value="fixed">固定四轮</option>
+              <option value="self-corr">Auto 反馈自改</option>
+              <option value="hitl-dev">开发者反馈</option>
+              <option value="hitl-player">玩家反馈</option>
+              <option value="sub-rsi">Sub-RSI · 自评自改</option>
+            </select>
+            <p class="hint" id="mode-hint"></p>
+            <label for="key">API 密钥</label
+            ><input
+              id="key"
+              type="password"
+              required
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <p class="hint">
+              工作台仅在本次调用中使用密钥。费用计入所选服务商账号。
+            </p>
+            <button id="go">开始生成</button>
+          </form>
+        </section>
+      </div>
+      <section class="history">
+        <div class="section-head">
+          <h2>我的生成记录</h2>
+          <button type="button" class="quiet" id="refresh">刷新</button>
+        </div>
+        <p class="hint" id="history-note">正在读取账号…</p>
+        <select id="history" aria-label="选择一次生成" hidden></select>
+        <div id="run" hidden>
+          <div class="run-title">
+            <h3 id="run-name"></h3>
+            <b id="status"></b>
+          </div>
+          <p id="run-info"></p>
+          <p id="detail" role="status"></p>
+          <button class="quiet" id="preview" hidden>试玩当前版本</button
+          ><iframe
+            title="生成的游戏"
+            id="game"
+            sandbox="allow-scripts allow-pointer-lock"
+            referrerpolicy="no-referrer"
+            hidden
+          ></iframe>
+          <form id="resume" hidden>
+            <h3 id="resume-title"></h3>
+            <div id="ratings" class="rating-grid"></div>
+            <div id="comment-wrap">
+              <label for="comment">本轮反馈</label
+              ><textarea id="comment" maxlength="4000" rows="3"></textarea>
+            </div>
+            <label for="resume-key">本次调用的 API 密钥</label
+            ><input
+              type="password"
+              id="resume-key"
+              required
+              autocomplete="off"
+            /><button>继续生成</button>
+          </form>
+          <form id="apply" hidden>
+            <h3>申请人工标注</h3>
+            <p class="hint">
+              申请将关联本次生成的最终版本，由平台审核后安排试玩。
+            </p>
+            <label for="accounts">默认标注账号</label
+            ><textarea
+              id="accounts"
+              rows="2"
+              placeholder="输入试玩局账号，用逗号或换行分隔"
+            ></textarea>
+            <div class="two">
+              <div>
+                <label for="extra">另外需要的账号数</label
+                ><input
+                  type="number"
+                  id="extra"
+                  required
+                  min="0"
+                  max="10000"
+                  value="0"
+                />
+              </div>
+              <div>
+                <label for="total">总标注次数</label
+                ><input
+                  type="number"
+                  id="total"
+                  required
+                  min="1"
+                  max="10000"
+                  value="3"
+                />
+              </div>
+            </div>
+            <p class="hint" id="summary"></p>
+            <button>提交标注申请</button>
+          </form>
+          <p id="receipt" role="status"></p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>AAAWorld</span
+      ><a href="https://github.com/InfRec-Cardinal/AAAWorld">开源代码</a>
+    </footer>
+  </body>
+</html>

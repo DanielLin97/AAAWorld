@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <title>Blind Play Arena · AAAWorld</title>
+  <meta name="description" content="Play two AI-built games from the same prompt for 30 seconds. Vote blind, then reveal the models.">
+  <link rel="icon" href="./favicon.png"><link rel="stylesheet" href="./arena.css">
+  <script type="module" src="./arena.js"></script>
+</head>
+<body>
+<header><div class="wrap mast"><a href="/aaaworld/" class="brand"><img src="./favicon.png" width="34" height="34" alt="">AAAWorld</a><a class="warmup" href="https://games.cardinal-agi.com/_content/cardinal-local-games-20261116-v1/games/frostdome/index.html" target="_blank" rel="noopener">Frostdome free play</a></div></header>
+<main class="wrap">
+  <div class="lead"><div><h1>Blind Play Arena<span>.</span></h1><p id="intro">Two models build the same game prompt. Play both, then pick your favorite.</p></div><div class="clock" aria-label="Round timer"><strong id="clock">0:30</strong><span id="clock-label">Round time</span></div></div>
+  <section class="brief" aria-label="Shared prompt"><div><span class="kicker">Shared prompt</span><h2 id="task">Loading matchup…</h2></div><details><summary>Original prompt</summary><p id="prompt" lang="zh-CN"></p></details></section>
+  <div class="stage" id="stage"></div>
+  <div class="touch-pad" id="touch-pad" hidden><span id="touch-label"></span><div role="group" aria-label="Touch keyboard" id="touch-keys"></div></div>
+  <section class="action" aria-label="Round controls"><div class="status"><strong id="heading">Preparing the matchup…</strong><p id="message" role="status" aria-live="polite"></p></div><div class="buttons" id="buttons"></div></section>
+  <section id="card-section" hidden><h2>Your match card</h2><img id="card" alt="Shareable match card with your vote and both model identities"></section>
+</main>
+<footer class="wrap"><span>AAAWorld / Blind Play Arena</span><a href="/aaaworld/">Project homepage</a></footer>
+</body></html>

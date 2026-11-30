@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+"""Forward Game-Gen's Codex provider selector to the original CC Switch CLI."""
+import os
+import sys
+
+# Game-Gen passes global Codex options first, then its provider selector, then app-server arguments.
+args = sys.argv[1:]
+index = args.index("cc-switch")
+command, provider, model_flag, model, separator = args[index + 1:index + 6]
+if (command, model_flag, separator) != ("run", "--model", "--"):
+    sys.exit("Expected Game-Gen's cc-switch run PROVIDER --model MODEL -- app-server invocation.")
+binary = os.getenv("CODEX_CC_SWITCH_BIN", "cc-switch")
+os.execvp(binary, [binary, "--app", "codex", "start", "codex", provider, "--",
+                   *args[:index], "--model", model, *args[index + 6:]])

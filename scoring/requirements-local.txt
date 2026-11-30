@@ -1,0 +1,6 @@
+-r requirements.txt
+torch==2.14.1
+transformers==5.17.0
+peft==0.21.2
+accelerate==1.15.0
+safetensors==0.8.0

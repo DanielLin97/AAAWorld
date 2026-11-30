@@ -1,0 +1,82 @@
+[
+  {
+    "task": "game-0487",
+    "reference": "Forza Horizon 5",
+    "title": "Arcade racing",
+    "prompt": "用 Three.js 构建高质量的原创街机竞速游戏；只借鉴《Forza Horizon 5》的核心玩法机制，生成优质的3D画面。角色、武器/道具、能力、关卡、美术、音频、UI和代码必须原创；严格禁止沿用已有名称、人物形象、人物模型或素材，命名须显著不同。",
+    "builds": [
+      {
+        "slug": "sundial",
+        "model": "GPT-Astra",
+        "game": "SOLSTICE | Coastline Run",
+        "catalog_id": "batch3-hard50-astra-opencode-game-0487"
+      },
+      {
+        "slug": "coral",
+        "model": "Claude Opus 5.5",
+        "game": "烈阳公路节 · CRESTA SOL",
+        "catalog_id": "batch3-hard50-opus-5-5-opencode-game-0487"
+      }
+    ]
+  },
+  {
+    "task": "game-0319",
+    "reference": "Overcooked! 2",
+    "title": "Co-op kitchen",
+    "prompt": "用 Three.js 构建高质量的原创合作厨房派对游戏；只借鉴《Overcooked! 2》的核心玩法机制，生成优质的3D画面。角色、武器/道具、能力、关卡、美术、音频、UI和代码必须原创；严格禁止沿用已有名称、人物形象、人物模型或素材，命名须显著不同。",
+    "builds": [
+      {
+        "slug": "reed",
+        "model": "GPT-Astra",
+        "game": "Pot & Paddle · 漂浮花园厨房",
+        "catalog_id": "batch3-hard50-astra-opencode-game-0319"
+      },
+      {
+        "slug": "alder",
+        "model": "Claude Opus 5.5",
+        "game": "Sizzle Squad: Drifting Diners",
+        "catalog_id": "batch3-hard50-opus-5-5-opencode-game-0319"
+      }
+    ]
+  },
+  {
+    "task": "game-0660",
+    "reference": "Frostpunk",
+    "title": "City survival",
+    "prompt": "使用 Three.js 制作高质量的原创殖民地与生态模拟游戏；只借鉴《Frostpunk》的核心玩法机制，生成优质的3D画面。角色、武器/道具、能力、关卡、美术、音频、UI和代码必须原创；严格禁止沿用已有名称、人物形象、人物模型或素材，命名须显著不同。",
+    "builds": [
+      {
+        "slug": "delta",
+        "model": "GPT-Astra",
+        "game": "Cinderbloom | A new world takes root",
+        "catalog_id": "batch3-hard50-astra-opencode-game-0660"
+      },
+      {
+        "slug": "bay",
+        "model": "Claude Opus 5.5",
+        "game": "Hollowfrost: The Kindled Ring",
+        "catalog_id": "batch3-hard50-opus-5-5-opencode-game-0660"
+      }
+    ]
+  },
+  {
+    "task": "game-0747",
+    "reference": "Steep",
+    "title": "Mountain sports",
+    "prompt": "用 Three.js 构建高质量的原创极限技巧体育游戏；只借鉴《Steep》的核心玩法机制，生成优质的3D画面。角色、武器/道具、能力、关卡、美术、音频、UI和代码必须原创；严格禁止沿用已有名称、人物形象、人物模型或素材，命名须显著不同。",
+    "builds": [
+      {
+        "slug": "tidal",
+        "model": "GPT-Astra",
+        "game": "VANTA PEAK — Find Your Own Line",
+        "catalog_id": "batch3-hard50-astra-opencode-game-0747"
+      },
+      {
+        "slug": "opal",
+        "model": "Claude Opus 5.5",
+        "game": "雪脊狂想 RIDGEWILD — 开放雪山极限运动",
+        "catalog_id": "batch3-hard50-opus-5-5-opencode-game-0747"
+      }
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+[Unit]
+Description=AAAWorld Blind Play Arena
+After=network.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=aaaworld-arena
+WorkingDirectory=/opt/aaaworld-arena/current
+ExecStart=/usr/bin/python3 /opt/aaaworld-arena/current/server.py --database /var/lib/aaaworld-arena/votes.sqlite3 --port 8855
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+[Unit]
+Description=AAAWorld generation and annotation desk
+After=docker.service network-online.target
+
+[Service]
+User=aaaworld-studio
+SupplementaryGroups=docker
+WorkingDirectory=/opt/aaaworld-studio
+Environment=AAAWORLD_WORKER_IMAGE=aaaworld-studio-worker:release
+Environment=AAAWORLD_STUDIO_PROVIDERS=OpenRouter
+ExecStart=/usr/bin/python3 -m studio.server --state /var/lib/aaaworld-studio --session-url http://127.0.0.1:8787/api/auth/session
+Restart=on-failure
+UMask=0077
+StateDirectory=aaaworld-studio
+
+[Install]
+WantedBy=multi-user.target
