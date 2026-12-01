@@ -2,7 +2,7 @@
 
 Generate playable games from 135 open-set tasks, compare revision strategies, and evaluate the resulting HTML builds with Auto or a Game Review Agent (GRA).
 
-[Blind Play Arena](https://bench.cardinal-agi.com/aaaworld/arena/) · [Generation desk](https://bench.cardinal-agi.com/aaaworld/studio/) · [GRA weights](https://huggingface.co/Lance1573/AAAWorld-GRA-35B-A3B) · [Project site](https://bench.cardinal-agi.com/aaaworld/)
+[Blind Play Arena](https://bench.cardinal-agi.com/aaaworld/arena/) · [Generation desk](https://bench.cardinal-agi.com/aaaworld/studio/) · [Open-set dataset](https://huggingface.co/datasets/Lance1573/AAAWorld-Open-Set) · [GRA weights](https://huggingface.co/Lance1573/AAAWorld-GRA-35B-A3B) · [Project site](https://bench.cardinal-agi.com/aaaworld/)
 
 ## Play a blind match
 
