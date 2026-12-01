@@ -66,3 +66,17 @@ python3 -m scoring.ladder_report --manifest "$RUN/manifest.jsonl" --output "$RUN
 ```
 
 Open `comparison/leaderboard_gemini.csv`, `comparison/leaderboard_qwen.csv` and `comparison/leaderboard_trained.csv` inside the run directory. Adding a generator changes the set of opponents and can shift existing Elo values. Compare generators within the same refitted table and inspect their shared task counts.
+
+## Reproduce the Average leaderboard
+
+Average uses the human Overall Elo and the three OpenCode first-round GRA Elo ratings. Each contributes 25%. The mean is computed on the published numerical ratings before they are rounded for display. Generators must have a ranked primary Elo on all four ladders. Exact ties share a rank.
+
+From the repository root, reproduce the published CSV with Python’s standard library.
+
+```sh
+REF=scoring/reference/gamegen-gra-v1
+python3 -m scoring.ladder_average --report "$REF" --human "$REF/human_elo.csv" \
+  --output runs/leaderboard_average.csv
+```
+
+To include a new generator, use the same command with `--report "$RUN/comparison"` and a human Overall Elo CSV for the expanded field. That file requires `generator` and `human_elo` columns. Use the same generator names across all four ladders. The command identifies generators missing any of the four ratings.

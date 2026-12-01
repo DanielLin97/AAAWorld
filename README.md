@@ -49,7 +49,7 @@ The [scoring guide](scoring/README.md) covers recording, frame sampling, H0/H1/H
 
 ## GameGen leaderboards
 
-See the [three GRA rankings and per-build scores](scoring/reference/gamegen-gra-v1/) for 1,053 builds. To compare a new generator, [score its builds and refit the ladders with the published reference](scoring/ladder.md).
+Explore the [Average, human Overall and three GRA rankings](scoring/reference/gamegen-gra-v1/), with GRA scores for 1,053 builds. To compare a new generator, [score its builds and refit the ladders with the published reference](scoring/ladder.md).
 
 ## Licenses
 
