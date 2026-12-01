@@ -20,7 +20,7 @@ The three reviewers scored the same scripted playthrough for each of 1,053 build
 
 Each observed generator pair has equal weight in the Elo fit. Its win rate is measured on shared tasks. GPT-6.2 Astra, Gemini 4 Neon and Fable 5.2 each ran on the 15 Challenge tasks. The three reviewer scales are fitted independently.
 
-Browse the [Average](https://bench.cardinal-agi.com/aaaworld/?judge=average#leaderboard), [human Overall](https://bench.cardinal-agi.com/aaaworld/#leaderboard), [Gemini](https://bench.cardinal-agi.com/aaaworld/?judge=gemini#leaderboard), [Qwen](https://bench.cardinal-agi.com/aaaworld/?judge=qwen#leaderboard) and [AAAWorld GRA](https://bench.cardinal-agi.com/aaaworld/?judge=trained#leaderboard) ladders on the benchmark site.
+Browse the [🏆 Overall (human)](https://bench.cardinal-agi.com/aaaworld/#leaderboard), [🏆 Gemini GRA](https://bench.cardinal-agi.com/aaaworld/?judge=gemini#leaderboard), [🏆 Qwen GRA](https://bench.cardinal-agi.com/aaaworld/?judge=qwen#leaderboard), [🏆 AAAWorld GRA](https://bench.cardinal-agi.com/aaaworld/?judge=trained#leaderboard) and [🏆 Average](https://bench.cardinal-agi.com/aaaworld/?judge=average#leaderboard) ladders on the benchmark site.
 
 ## Results and comparison
 
