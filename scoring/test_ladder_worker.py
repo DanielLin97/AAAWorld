@@ -34,6 +34,7 @@ class WorkerTests(unittest.TestCase):
         directory.mkdir()
         (directory / "frame.png").touch()
         (directory / "replay.json").write_text(json.dumps({
+            "instance_id": f"game-{index}", "capture_protocol": worker.CAPTURE_PROTOCOL,
             "task": "Example", "source": "scripted",
             "frames": [{"path": "frame.png", "seconds": n} for n in range(16)]}))
 
@@ -68,6 +69,7 @@ class WorkerTests(unittest.TestCase):
         self.prepare(1)
         self.args.base_url = "http://localhost:9999/v1"
         rate_limit = HTTPError(self.args.base_url, 429, "retry", {"Retry-After": "1"}, None)
+        self.addCleanup(rate_limit.close)
         valid = {"completion": json.dumps(self.score)}
         with patch.object(worker.frontier, "review", side_effect=[rate_limit, dict(valid), dict(valid)]) as review, \
              patch.object(worker.time, "sleep") as sleep:
@@ -89,11 +91,23 @@ class WorkerTests(unittest.TestCase):
             self.prepare(index)
         self.args.base_url = "http://localhost:9999/v1"
         error = HTTPError(self.args.base_url, 401, "unauthorized", {}, None)
+        self.addCleanup(error.close)
         with patch.object(worker.frontier, "review", side_effect=error) as review, \
              self.assertRaises(HTTPError):
             worker.run(self.args)
         review.assert_called_once()
         self.assertFalse(list((self.out / "gemini").glob("*.json")))
+
+    def test_reject_wrong_replay_before_loading_a_model(self):
+        self.write_queue(1)
+        self.prepare(0)
+        path = self.root / "game-0" / "replay.json"
+        record = json.loads(path.read_text())
+        for field, value in [("instance_id", "other"), ("capture_protocol", "manual-video")]:
+            path.write_text(json.dumps({**record, field: value}))
+            with self.assertRaisesRegex(ValueError, "expected gamegen-scripted-30s-v1 replay for game-0"):
+                worker.run(self.args)
+        self.assertFalse(list((self.out / "qwen").glob("*.json")))
 
 
 if __name__ == "__main__":

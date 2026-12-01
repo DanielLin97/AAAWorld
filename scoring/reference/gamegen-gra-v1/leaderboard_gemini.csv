@@ -1,0 +1,44 @@
+protocol_id,scope,round,harness,strategy,status,judge,generator,rank,component,component_rank,elo,mean_overall,common_tasks,opponents
+gamegen-gra-v1,primary,1,OpenCode,R1,final,gemini,GPT-6.2 Astra,1,1,1,1833.78927246,77.4,15,4
+gamegen-gra-v1,primary,1,OpenCode,R1,final,gemini,GPT-6 Astra,2,1,2,1715.94118049,64.7925925925926,135,10
+gamegen-gra-v1,primary,1,OpenCode,R1,final,gemini,Opus 5.5,3,1,3,1553.88347515,40.681481481481484,135,10
+gamegen-gra-v1,primary,1,OpenCode,R1,final,gemini,Fable 5.2,4,1,4,1507.03110623,46,15,4
+gamegen-gra-v1,primary,1,OpenCode,R1,final,gemini,Gemini 4 Neon,5,1,5,1462.37226225,40.13333333333333,15,4
+gamegen-gra-v1,primary,1,OpenCode,R1,final,gemini,Kimi K3,6,1,6,1443.56279094,29.833333333333332,30,7
+gamegen-gra-v1,primary,1,OpenCode,R1,final,gemini,Fable 5.1,7,1,7,1443.00887843,33.8235294117647,68,7
+gamegen-gra-v1,primary,1,OpenCode,R1,final,gemini,GLM-5.3,8,1,8,1408.70121256,27.2,30,7
+gamegen-gra-v1,primary,1,OpenCode,R1,final,gemini,GPT-5.6 Sol,9,1,9,1394.04473335,25.566666666666666,30,7
+gamegen-gra-v1,primary,1,OpenCode,R1,final,gemini,Opus 5,10,1,10,1382.4844577,28.614285714285714,70,7
+gamegen-gra-v1,primary,1,OpenCode,R1,final,gemini,DeepSeek V4-Flash,11,1,11,1355.18063043,19.633333333333333,30,7
+gamegen-gra-v1,secondary,1,Codex,Shared-R1,final,gemini,GPT-6 Astra,1,1,1,1526.47472678,49.53333333333333,15,1
+gamegen-gra-v1,secondary,1,Codex,Shared-R1,final,gemini,Opus 5.5,2,1,2,1473.52527322,39.86666666666667,15,1
+gamegen-gra-v1,secondary,1,DeepSeek,Shared-R1,final,gemini,GPT-6 Astra,1,1,1,1583.40877968,50.06666666666667,15,1
+gamegen-gra-v1,secondary,1,DeepSeek,Shared-R1,final,gemini,Opus 5.5,2,1,2,1416.59122032,27.733333333333334,15,1
+gamegen-gra-v1,secondary,1,Pi,Shared-R1,final,gemini,GPT-6 Astra,1,1,1,1553.90378426,42.4,15,1
+gamegen-gra-v1,secondary,1,Pi,Shared-R1,final,gemini,Opus 5.5,2,1,2,1446.09621574,34.266666666666666,15,1
+gamegen-gra-v1,secondary,1,Prime,Shared-R1,final,gemini,Opus 5.5,1,1,1,1526.47472678,40.333333333333336,15,1
+gamegen-gra-v1,secondary,1,Prime,Shared-R1,final,gemini,GPT-6 Astra,2,1,2,1473.52527322,44.8,15,1
+gamegen-gra-v1,secondary,2,Codex,Fixed,final,gemini,GPT-6 Astra,,1,,,53.6,15,0
+gamegen-gra-v1,secondary,2,Codex,HITL-Dev,final,gemini,GPT-6 Astra,,1,,,62.06666666666667,15,0
+gamegen-gra-v1,secondary,2,Codex,HITL-Player,final,gemini,GPT-6 Astra,,1,,,54.86666666666667,15,0
+gamegen-gra-v1,secondary,2,Codex,Obj-RSI,final,gemini,GPT-6 Astra,,1,,,54.266666666666666,15,0
+gamegen-gra-v1,secondary,2,OpenCode,Fixed,final,gemini,GPT-6 Astra,,1,,,63.06666666666667,15,0
+gamegen-gra-v1,secondary,2,OpenCode,HITL-Dev,final,gemini,GPT-6 Astra,,1,,,61.333333333333336,15,0
+gamegen-gra-v1,secondary,2,OpenCode,HITL-Player,final,gemini,GPT-6 Astra,,1,,,60.733333333333334,15,0
+gamegen-gra-v1,secondary,2,OpenCode,Obj-RSI,final,gemini,GPT-6 Astra,,1,,,67.6,15,0
+gamegen-gra-v1,secondary,3,Codex,Fixed,final,gemini,GPT-6 Astra,,1,,,53.6,15,0
+gamegen-gra-v1,secondary,3,Codex,HITL-Dev,final,gemini,GPT-6 Astra,,1,,,60.06666666666667,15,0
+gamegen-gra-v1,secondary,3,Codex,HITL-Player,final,gemini,GPT-6 Astra,,1,,,50.8,15,0
+gamegen-gra-v1,secondary,3,Codex,Obj-RSI,final,gemini,GPT-6 Astra,,1,,,56,15,0
+gamegen-gra-v1,secondary,3,OpenCode,Fixed,final,gemini,GPT-6 Astra,,1,,,66.26666666666667,15,0
+gamegen-gra-v1,secondary,3,OpenCode,HITL-Dev,final,gemini,GPT-6 Astra,,1,,,59.666666666666664,15,0
+gamegen-gra-v1,secondary,3,OpenCode,HITL-Player,final,gemini,GPT-6 Astra,,1,,,47.93333333333333,15,0
+gamegen-gra-v1,secondary,3,OpenCode,Obj-RSI,final,gemini,GPT-6 Astra,,1,,,66.6,15,0
+gamegen-gra-v1,secondary,4,Codex,Fixed,final,gemini,GPT-6 Astra,,1,,,55,15,0
+gamegen-gra-v1,secondary,4,Codex,HITL-Dev,final,gemini,GPT-6 Astra,,1,,,59.6,15,0
+gamegen-gra-v1,secondary,4,Codex,HITL-Player,final,gemini,GPT-6 Astra,,1,,,50.53333333333333,15,0
+gamegen-gra-v1,secondary,4,Codex,Obj-RSI,final,gemini,GPT-6 Astra,,1,,,55.4,15,0
+gamegen-gra-v1,secondary,4,OpenCode,Fixed,final,gemini,GPT-6 Astra,,1,,,66.06666666666666,15,0
+gamegen-gra-v1,secondary,4,OpenCode,HITL-Dev,final,gemini,GPT-6 Astra,,1,,,59.46666666666667,15,0
+gamegen-gra-v1,secondary,4,OpenCode,HITL-Player,final,gemini,GPT-6 Astra,,1,,,53.733333333333334,15,0
+gamegen-gra-v1,secondary,4,OpenCode,Obj-RSI,final,gemini,GPT-6 Astra,,1,,,67.93333333333334,15,0

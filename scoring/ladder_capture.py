@@ -14,7 +14,7 @@ import time
 from urllib.parse import quote
 
 from PIL import Image
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error as PlaywrightError, sync_playwright
 
 CATALOG = Path(__file__).resolve().parents[1] / "prompts" / "open-set.json"
 START = re.compile(r"开始|进入游戏|开始冒险|出击|启[动航]|出发|start|play now|^play$|new game", re.I)
@@ -57,10 +57,15 @@ def apply_step(page, name, keys, previous):
         buttons = page.locator('button:visible, [role=button]:visible, a:visible, input[type=button]:visible').filter(has_text=START)
         target = buttons.first
         if buttons.count() and target.bounding_box():
-            target.click(timeout=1500, force=True)
-        else:
-            page.mouse.click(480, 270)
-            page.keyboard.press("Enter")
+            try:
+                target.click(timeout=1500, force=True, no_wait_after=True)
+                return "start_button"
+            except PlaywrightError as error:
+                if "outside of the viewport" not in str(error):
+                    raise
+        page.mouse.click(480, 270)
+        page.keyboard.press("Enter")
+        return "center_and_enter"
     elif name == "fire":
         page.mouse.click(480, 270)
     elif name == "look_left":
@@ -108,7 +113,9 @@ def capture(row, root, task, chromium):
                 frames.append({"seconds": round(stamp, 3), "path": name})
                 if i < len(STEPS):
                     action, keys = STEPS[i]
-                    apply_step(page, action, keys, previous)
+                    applied = apply_step(page, action, keys, previous)
+                    if action == "start":
+                        start_input = applied
                     previous = keys
             bad_assets = [r for r in failed_assets if r[0] in ("script","stylesheet","wasm") and
                           r[2] != "net::ERR_ABORTED"]
@@ -117,7 +124,7 @@ def capture(row, root, task, chromium):
             record = {"capture_protocol": "gamegen-scripted-30s-v1", "capture_browser": browser.version,
                       "instance_id": row["instance_id"], "task_id": row["task_id"],
                       "task": task, "source": "scripted", "frames": frames, "steps": STEPS,
-                      "page_errors": errors[:12], "failed_requests": failed_assets[:12]}
+                      "start_input": start_input, "page_errors": errors[:12], "failed_requests": failed_assets[:12]}
         finally:
             browser.close()
     tmp = out.with_suffix(".tmp")

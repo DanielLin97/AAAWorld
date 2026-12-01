@@ -1,0 +1,44 @@
+scope,round,harness,strategy,generator,planned_builds,planned_tasks,common_builds,common_tasks,gemini_valid,gemini_invalid,gemini_pending,qwen_valid,qwen_invalid,qwen_pending,trained_valid,trained_invalid,trained_pending
+primary,1,OpenCode,R1,DeepSeek V4-Flash,30,30,30,30,30,0,0,30,0,0,30,0,0
+primary,1,OpenCode,R1,Fable 5.1,68,68,68,68,68,0,0,68,0,0,68,0,0
+primary,1,OpenCode,R1,Fable 5.2,15,15,15,15,15,0,0,15,0,0,15,0,0
+primary,1,OpenCode,R1,GLM-5.3,30,30,30,30,30,0,0,30,0,0,30,0,0
+primary,1,OpenCode,R1,GPT-5.6 Sol,30,30,30,30,30,0,0,30,0,0,30,0,0
+primary,1,OpenCode,R1,GPT-6 Astra,135,135,135,135,135,0,0,135,0,0,135,0,0
+primary,1,OpenCode,R1,GPT-6.2 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+primary,1,OpenCode,R1,Gemini 4 Neon,15,15,15,15,15,0,0,15,0,0,15,0,0
+primary,1,OpenCode,R1,Kimi K3,30,30,30,30,30,0,0,30,0,0,30,0,0
+primary,1,OpenCode,R1,Opus 5,70,70,70,70,70,0,0,70,0,0,70,0,0
+primary,1,OpenCode,R1,Opus 5.5,135,135,135,135,135,0,0,135,0,0,135,0,0
+secondary,1,Codex,Shared-R1,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,1,Codex,Shared-R1,Opus 5.5,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,1,DeepSeek,Shared-R1,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,1,DeepSeek,Shared-R1,Opus 5.5,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,1,Pi,Shared-R1,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,1,Pi,Shared-R1,Opus 5.5,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,1,Prime,Shared-R1,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,1,Prime,Shared-R1,Opus 5.5,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,2,Codex,Fixed,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,2,Codex,HITL-Dev,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,2,Codex,HITL-Player,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,2,Codex,Obj-RSI,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,2,OpenCode,Fixed,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,2,OpenCode,HITL-Dev,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,2,OpenCode,HITL-Player,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,2,OpenCode,Obj-RSI,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,3,Codex,Fixed,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,3,Codex,HITL-Dev,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,3,Codex,HITL-Player,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,3,Codex,Obj-RSI,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,3,OpenCode,Fixed,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,3,OpenCode,HITL-Dev,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,3,OpenCode,HITL-Player,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,3,OpenCode,Obj-RSI,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,4,Codex,Fixed,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,4,Codex,HITL-Dev,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,4,Codex,HITL-Player,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,4,Codex,Obj-RSI,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,4,OpenCode,Fixed,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,4,OpenCode,HITL-Dev,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,4,OpenCode,HITL-Player,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0
+secondary,4,OpenCode,Obj-RSI,GPT-6 Astra,15,15,15,15,15,0,0,15,0,0,15,0,0

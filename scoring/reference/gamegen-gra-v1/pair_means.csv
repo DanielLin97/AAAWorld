@@ -1,0 +1,124 @@
+scope,round,harness,strategy,judge,model_a,model_b,shared_tasks,wins_a,ties,credit_a
+primary,1,OpenCode,R1,gemini,DeepSeek V4-Flash,Fable 5.1,30,10,3,0.38333333333333336
+primary,1,OpenCode,R1,gemini,DeepSeek V4-Flash,GLM-5.3,30,12,2,0.43333333333333335
+primary,1,OpenCode,R1,gemini,DeepSeek V4-Flash,GPT-5.6 Sol,30,13,2,0.4666666666666667
+primary,1,OpenCode,R1,gemini,DeepSeek V4-Flash,GPT-6 Astra,30,1,0,0.03333333333333333
+primary,1,OpenCode,R1,gemini,DeepSeek V4-Flash,Kimi K3,30,11,2,0.4
+primary,1,OpenCode,R1,gemini,DeepSeek V4-Flash,Opus 5,30,12,5,0.48333333333333334
+primary,1,OpenCode,R1,gemini,DeepSeek V4-Flash,Opus 5.5,30,3,0,0.1
+primary,1,OpenCode,R1,gemini,Fable 5.1,GLM-5.3,30,14,2,0.5
+primary,1,OpenCode,R1,gemini,Fable 5.1,GPT-5.6 Sol,30,17,1,0.5833333333333334
+primary,1,OpenCode,R1,gemini,Fable 5.1,GPT-6 Astra,68,4,2,0.07352941176470588
+primary,1,OpenCode,R1,gemini,Fable 5.1,Kimi K3,30,14,1,0.48333333333333334
+primary,1,OpenCode,R1,gemini,Fable 5.1,Opus 5,68,42,4,0.6470588235294118
+primary,1,OpenCode,R1,gemini,Fable 5.1,Opus 5.5,68,25,3,0.3897058823529412
+primary,1,OpenCode,R1,gemini,Fable 5.2,GPT-6 Astra,15,5,0,0.3333333333333333
+primary,1,OpenCode,R1,gemini,Fable 5.2,GPT-6.2 Astra,15,1,0,0.06666666666666667
+primary,1,OpenCode,R1,gemini,Fable 5.2,Gemini 4 Neon,15,9,1,0.6333333333333333
+primary,1,OpenCode,R1,gemini,Fable 5.2,Opus 5.5,15,5,0,0.3333333333333333
+primary,1,OpenCode,R1,gemini,GLM-5.3,GPT-5.6 Sol,30,15,2,0.5333333333333333
+primary,1,OpenCode,R1,gemini,GLM-5.3,GPT-6 Astra,30,1,0,0.03333333333333333
+primary,1,OpenCode,R1,gemini,GLM-5.3,Kimi K3,30,13,2,0.4666666666666667
+primary,1,OpenCode,R1,gemini,GLM-5.3,Opus 5,30,14,3,0.5166666666666667
+primary,1,OpenCode,R1,gemini,GLM-5.3,Opus 5.5,30,7,3,0.2833333333333333
+primary,1,OpenCode,R1,gemini,GPT-5.6 Sol,GPT-6 Astra,30,0,1,0.016666666666666666
+primary,1,OpenCode,R1,gemini,GPT-5.6 Sol,Kimi K3,30,12,5,0.48333333333333334
+primary,1,OpenCode,R1,gemini,GPT-5.6 Sol,Opus 5,30,15,3,0.55
+primary,1,OpenCode,R1,gemini,GPT-5.6 Sol,Opus 5.5,30,8,0,0.26666666666666666
+primary,1,OpenCode,R1,gemini,GPT-6 Astra,GPT-6.2 Astra,15,2,0,0.13333333333333333
+primary,1,OpenCode,R1,gemini,GPT-6 Astra,Gemini 4 Neon,15,11,0,0.7333333333333333
+primary,1,OpenCode,R1,gemini,GPT-6 Astra,Kimi K3,30,27,0,0.9
+primary,1,OpenCode,R1,gemini,GPT-6 Astra,Opus 5,70,64,0,0.9142857142857143
+primary,1,OpenCode,R1,gemini,GPT-6 Astra,Opus 5.5,135,104,2,0.7777777777777778
+primary,1,OpenCode,R1,gemini,GPT-6.2 Astra,Gemini 4 Neon,15,13,1,0.9
+primary,1,OpenCode,R1,gemini,GPT-6.2 Astra,Opus 5.5,15,13,0,0.8666666666666667
+primary,1,OpenCode,R1,gemini,Gemini 4 Neon,Opus 5.5,15,5,0,0.3333333333333333
+primary,1,OpenCode,R1,gemini,Kimi K3,Opus 5,30,17,2,0.6
+primary,1,OpenCode,R1,gemini,Kimi K3,Opus 5.5,30,13,0,0.43333333333333335
+primary,1,OpenCode,R1,gemini,Opus 5,Opus 5.5,70,20,4,0.3142857142857143
+primary,1,OpenCode,R1,qwen,DeepSeek V4-Flash,Fable 5.1,30,6,10,0.36666666666666664
+primary,1,OpenCode,R1,qwen,DeepSeek V4-Flash,GLM-5.3,30,10,7,0.45
+primary,1,OpenCode,R1,qwen,DeepSeek V4-Flash,GPT-5.6 Sol,30,11,7,0.48333333333333334
+primary,1,OpenCode,R1,qwen,DeepSeek V4-Flash,GPT-6 Astra,30,1,1,0.05
+primary,1,OpenCode,R1,qwen,DeepSeek V4-Flash,Kimi K3,30,9,4,0.36666666666666664
+primary,1,OpenCode,R1,qwen,DeepSeek V4-Flash,Opus 5,30,11,4,0.43333333333333335
+primary,1,OpenCode,R1,qwen,DeepSeek V4-Flash,Opus 5.5,30,5,7,0.2833333333333333
+primary,1,OpenCode,R1,qwen,Fable 5.1,GLM-5.3,30,13,8,0.5666666666666667
+primary,1,OpenCode,R1,qwen,Fable 5.1,GPT-5.6 Sol,30,11,6,0.4666666666666667
+primary,1,OpenCode,R1,qwen,Fable 5.1,GPT-6 Astra,68,4,5,0.09558823529411764
+primary,1,OpenCode,R1,qwen,Fable 5.1,Kimi K3,30,11,7,0.48333333333333334
+primary,1,OpenCode,R1,qwen,Fable 5.1,Opus 5,68,30,13,0.5367647058823529
+primary,1,OpenCode,R1,qwen,Fable 5.1,Opus 5.5,68,24,16,0.47058823529411764
+primary,1,OpenCode,R1,qwen,Fable 5.2,GPT-6 Astra,15,1,3,0.16666666666666666
+primary,1,OpenCode,R1,qwen,Fable 5.2,GPT-6.2 Astra,15,1,1,0.1
+primary,1,OpenCode,R1,qwen,Fable 5.2,Gemini 4 Neon,15,7,1,0.5
+primary,1,OpenCode,R1,qwen,Fable 5.2,Opus 5.5,15,7,3,0.5666666666666667
+primary,1,OpenCode,R1,qwen,GLM-5.3,GPT-5.6 Sol,30,12,7,0.5166666666666667
+primary,1,OpenCode,R1,qwen,GLM-5.3,GPT-6 Astra,30,1,2,0.06666666666666667
+primary,1,OpenCode,R1,qwen,GLM-5.3,Kimi K3,30,10,7,0.45
+primary,1,OpenCode,R1,qwen,GLM-5.3,Opus 5,30,11,3,0.4166666666666667
+primary,1,OpenCode,R1,qwen,GLM-5.3,Opus 5.5,30,7,6,0.3333333333333333
+primary,1,OpenCode,R1,qwen,GPT-5.6 Sol,GPT-6 Astra,30,1,2,0.06666666666666667
+primary,1,OpenCode,R1,qwen,GPT-5.6 Sol,Kimi K3,30,14,6,0.5666666666666667
+primary,1,OpenCode,R1,qwen,GPT-5.6 Sol,Opus 5,30,12,5,0.48333333333333334
+primary,1,OpenCode,R1,qwen,GPT-5.6 Sol,Opus 5.5,30,11,1,0.38333333333333336
+primary,1,OpenCode,R1,qwen,GPT-6 Astra,GPT-6.2 Astra,15,2,4,0.26666666666666666
+primary,1,OpenCode,R1,qwen,GPT-6 Astra,Gemini 4 Neon,15,10,2,0.7333333333333333
+primary,1,OpenCode,R1,qwen,GPT-6 Astra,Kimi K3,30,28,2,0.9666666666666667
+primary,1,OpenCode,R1,qwen,GPT-6 Astra,Opus 5,70,54,11,0.85
+primary,1,OpenCode,R1,qwen,GPT-6 Astra,Opus 5.5,135,110,13,0.8629629629629629
+primary,1,OpenCode,R1,qwen,GPT-6.2 Astra,Gemini 4 Neon,15,10,4,0.8
+primary,1,OpenCode,R1,qwen,GPT-6.2 Astra,Opus 5.5,15,12,2,0.8666666666666667
+primary,1,OpenCode,R1,qwen,Gemini 4 Neon,Opus 5.5,15,7,4,0.6
+primary,1,OpenCode,R1,qwen,Kimi K3,Opus 5,30,14,4,0.5333333333333333
+primary,1,OpenCode,R1,qwen,Kimi K3,Opus 5.5,30,11,2,0.4
+primary,1,OpenCode,R1,qwen,Opus 5,Opus 5.5,70,31,10,0.5142857142857142
+primary,1,OpenCode,R1,trained,DeepSeek V4-Flash,Fable 5.1,30,9,5,0.38333333333333336
+primary,1,OpenCode,R1,trained,DeepSeek V4-Flash,GLM-5.3,30,13,0,0.43333333333333335
+primary,1,OpenCode,R1,trained,DeepSeek V4-Flash,GPT-5.6 Sol,30,13,1,0.45
+primary,1,OpenCode,R1,trained,DeepSeek V4-Flash,GPT-6 Astra,30,8,2,0.3
+primary,1,OpenCode,R1,trained,DeepSeek V4-Flash,Kimi K3,30,10,2,0.36666666666666664
+primary,1,OpenCode,R1,trained,DeepSeek V4-Flash,Opus 5,30,10,3,0.38333333333333336
+primary,1,OpenCode,R1,trained,DeepSeek V4-Flash,Opus 5.5,30,11,2,0.4
+primary,1,OpenCode,R1,trained,Fable 5.1,GLM-5.3,30,15,2,0.5333333333333333
+primary,1,OpenCode,R1,trained,Fable 5.1,GPT-5.6 Sol,30,17,2,0.6
+primary,1,OpenCode,R1,trained,Fable 5.1,GPT-6 Astra,68,15,2,0.23529411764705882
+primary,1,OpenCode,R1,trained,Fable 5.1,Kimi K3,30,14,0,0.4666666666666667
+primary,1,OpenCode,R1,trained,Fable 5.1,Opus 5,68,32,3,0.49264705882352944
+primary,1,OpenCode,R1,trained,Fable 5.1,Opus 5.5,68,21,4,0.3382352941176471
+primary,1,OpenCode,R1,trained,Fable 5.2,GPT-6 Astra,15,7,1,0.5
+primary,1,OpenCode,R1,trained,Fable 5.2,GPT-6.2 Astra,15,2,2,0.2
+primary,1,OpenCode,R1,trained,Fable 5.2,Gemini 4 Neon,15,6,1,0.43333333333333335
+primary,1,OpenCode,R1,trained,Fable 5.2,Opus 5.5,15,9,1,0.6333333333333333
+primary,1,OpenCode,R1,trained,GLM-5.3,GPT-5.6 Sol,30,17,3,0.6166666666666667
+primary,1,OpenCode,R1,trained,GLM-5.3,GPT-6 Astra,30,8,1,0.2833333333333333
+primary,1,OpenCode,R1,trained,GLM-5.3,Kimi K3,30,11,6,0.4666666666666667
+primary,1,OpenCode,R1,trained,GLM-5.3,Opus 5,30,12,3,0.45
+primary,1,OpenCode,R1,trained,GLM-5.3,Opus 5.5,30,13,1,0.45
+primary,1,OpenCode,R1,trained,GPT-5.6 Sol,GPT-6 Astra,30,4,3,0.18333333333333332
+primary,1,OpenCode,R1,trained,GPT-5.6 Sol,Kimi K3,30,13,2,0.4666666666666667
+primary,1,OpenCode,R1,trained,GPT-5.6 Sol,Opus 5,30,13,3,0.48333333333333334
+primary,1,OpenCode,R1,trained,GPT-5.6 Sol,Opus 5.5,30,10,3,0.38333333333333336
+primary,1,OpenCode,R1,trained,GPT-6 Astra,GPT-6.2 Astra,15,3,1,0.23333333333333334
+primary,1,OpenCode,R1,trained,GPT-6 Astra,Gemini 4 Neon,15,7,1,0.5
+primary,1,OpenCode,R1,trained,GPT-6 Astra,Kimi K3,30,20,3,0.7166666666666667
+primary,1,OpenCode,R1,trained,GPT-6 Astra,Opus 5,70,43,5,0.65
+primary,1,OpenCode,R1,trained,GPT-6 Astra,Opus 5.5,135,79,10,0.6222222222222222
+primary,1,OpenCode,R1,trained,GPT-6.2 Astra,Gemini 4 Neon,15,8,2,0.6
+primary,1,OpenCode,R1,trained,GPT-6.2 Astra,Opus 5.5,15,11,1,0.7666666666666667
+primary,1,OpenCode,R1,trained,Gemini 4 Neon,Opus 5.5,15,10,0,0.6666666666666666
+primary,1,OpenCode,R1,trained,Kimi K3,Opus 5,30,11,3,0.4166666666666667
+primary,1,OpenCode,R1,trained,Kimi K3,Opus 5.5,30,12,3,0.45
+primary,1,OpenCode,R1,trained,Opus 5,Opus 5.5,70,30,3,0.45
+secondary,1,Codex,Shared-R1,gemini,GPT-6 Astra,Opus 5.5,15,8,2,0.6
+secondary,1,Codex,Shared-R1,qwen,GPT-6 Astra,Opus 5.5,15,8,4,0.6666666666666666
+secondary,1,Codex,Shared-R1,trained,GPT-6 Astra,Opus 5.5,15,8,1,0.5666666666666667
+secondary,1,DeepSeek,Shared-R1,gemini,GPT-6 Astra,Opus 5.5,15,11,2,0.8
+secondary,1,DeepSeek,Shared-R1,qwen,GPT-6 Astra,Opus 5.5,15,13,1,0.9
+secondary,1,DeepSeek,Shared-R1,trained,GPT-6 Astra,Opus 5.5,15,6,1,0.43333333333333335
+secondary,1,Pi,Shared-R1,gemini,GPT-6 Astra,Opus 5.5,15,10,1,0.7
+secondary,1,Pi,Shared-R1,qwen,GPT-6 Astra,Opus 5.5,15,11,1,0.7666666666666667
+secondary,1,Pi,Shared-R1,trained,GPT-6 Astra,Opus 5.5,15,11,1,0.7666666666666667
+secondary,1,Prime,Shared-R1,gemini,GPT-6 Astra,Opus 5.5,15,5,2,0.4
+secondary,1,Prime,Shared-R1,qwen,GPT-6 Astra,Opus 5.5,15,11,1,0.7666666666666667
+secondary,1,Prime,Shared-R1,trained,GPT-6 Astra,Opus 5.5,15,4,1,0.3

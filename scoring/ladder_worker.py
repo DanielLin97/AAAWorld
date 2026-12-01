@@ -15,7 +15,9 @@ from . import frontier, replay
 from .protocol import BASE_MODEL, TRAINED_MODEL, evidence, parse
 
 PROTOCOL_ID = "gamegen-gra-v1"
+CAPTURE_PROTOCOL = "gamegen-scripted-30s-v1"
 GEMINI = "google/gemini-4-neon"
+GEMINI_IDS = (GEMINI, "gemini-4-neon")
 
 
 def shard_arg(text):
@@ -37,7 +39,7 @@ def parser():
     p.add_argument("--base-model", default=BASE_MODEL, help="Local Qwen model directory or Hugging Face ID")
     p.add_argument("--adapter", default=TRAINED_MODEL, help="GRA adapter directory or Hugging Face ID")
     p.add_argument("--device", default="auto", help="Transformers device_map for a local worker")
-    p.add_argument("--model", default=GEMINI, help="Gemini deployed model ID")
+    p.add_argument("--model", default=GEMINI, choices=GEMINI_IDS, help="Gemini 4 Neon provider ID")
     p.add_argument("--base-url", default=os.getenv("GRA_BASE_URL") or "https://openrouter.ai/api/v1")
     p.add_argument("--wait-for-replays", type=float, default=0, metavar="SECONDS",
                    help="Process ready evidence first and wait up to this idle time for the rest")
@@ -154,6 +156,9 @@ def run(args):
     if jobs and args.judge == "gemini" and config["base_url"] == "https://openrouter.ai/api/v1" and not api_key:
         raise ValueError("Set OPENROUTER_API_KEY or GRA_API_KEY for Gemini.")
     for name, path, ref in ready_jobs(jobs, args.wait_for_replays):
+        recorded = json.loads(path.read_text(encoding="utf-8"))
+        if recorded.get("capture_protocol") != CAPTURE_PROTOCOL or recorded.get("instance_id") != name:
+            raise ValueError(f"{path}: expected {CAPTURE_PROTOCOL} replay for {name}")
         messages = evidence(path)
         if args.judge != "gemini" and reviewer is None:
             from .local_model import Reviewer
@@ -167,6 +172,7 @@ def run(args):
             result.update(trace_directory=f"traces/{name}", device=args.device)
         result.update({key: config[key] for key in ("backend", "model", "harness", "terminal")})
         result.update(instance_id=name, replay=ref, judge=args.judge, protocol_id=PROTOCOL_ID, config=config,
+                      capture_protocol=CAPTURE_PROTOCOL,
                       status="completed" if result["prediction"] is not None else "invalid",
                       elapsed_seconds=round(time.monotonic() - started, 3),
                       finished_at=datetime.now(timezone.utc).isoformat())
