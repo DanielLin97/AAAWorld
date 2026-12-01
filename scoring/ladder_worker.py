@@ -136,6 +136,13 @@ def write_result(path, result):
     Path(stream.name).replace(path)
 
 
+def api_key_for(config):
+    key = os.getenv("GRA_API_KEY") or os.getenv("OPENROUTER_API_KEY")
+    if config["backend"] == "frontier" and config["base_url"] == "https://openrouter.ai/api/v1" and not key:
+        raise ValueError("Set OPENROUTER_API_KEY or GRA_API_KEY for Gemini.")
+    return key
+
+
 def run(args):
     config = config_for(args)
     directory = args.output / args.judge
@@ -152,9 +159,7 @@ def run(args):
                 continue
         jobs.append((name, path, ref))
     reviewer = None
-    api_key = os.getenv("GRA_API_KEY") or os.getenv("OPENROUTER_API_KEY")
-    if jobs and args.judge == "gemini" and config["base_url"] == "https://openrouter.ai/api/v1" and not api_key:
-        raise ValueError("Set OPENROUTER_API_KEY or GRA_API_KEY for Gemini.")
+    api_key = api_key_for(config) if jobs else None
     for name, path, ref in ready_jobs(jobs, args.wait_for_replays):
         recorded = json.loads(path.read_text(encoding="utf-8"))
         if recorded.get("capture_protocol") != CAPTURE_PROTOCOL or recorded.get("instance_id") != name:

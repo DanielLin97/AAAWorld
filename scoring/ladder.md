@@ -1,25 +1,111 @@
-# GameGen automatic leaderboards
+# Evaluate your game generator
 
-GameGen ranks **game generators** independently under three reviewers. Each reviewer scores the same scripted playthrough of each build. The [published reference](reference/gamegen-gra-v1/) contains 1,053 builds and 3,159 valid judgments. The OpenCode first-round ladder has 573 builds from 11 generators across 135 open tasks (30 Easy, 40 Medium, 50 Hard and 15 Challenge). Generator coverage varies by task. The other 480 builds are grouped by generation harness, round and revision strategy.
+Compare games made by your model with the [published GameGen leaderboards](reference/gamegen-gra-v1/). Pick one evaluation method to start. The primary rankings compare first-round OpenCode builds on shared tasks from the 135-task [open set](../prompts/open-set.json). A one-game run can check your setup. Use the full set to compare overall performance.
+
+| Method | What you need | What you get |
+| --- | --- | --- |
+| [Human ratings](#human-ratings) | A completed Studio run to request reviewers, or human ratings you collected | An annotation request receipt in Studio, or a local human Elo estimate from ratings |
+| [Gemini GRA](#gemini-gra) | Playable builds, Chromium and an OpenRouter key | Gemini 4 Neon's ranking of your generator against the reference |
+| [Qwen GRA](#qwen-gra) | Playable builds, Chromium and a CUDA machine for the Qwen weights | A ranking from the original Qwen3.5-35B-A3B reviewer |
+| [AAAWorld GRA](#aaaworld-gra) | The same local setup and the released AAAWorld adapter | A ranking from the trained AAAWorld reviewer |
+
+[Average](#reproduce-the-average-leaderboard) combines the four Elo ratings with equal weight. Each automatic reviewer can run independently.
+
+## Set up your checkout
+
+Run the local commands in a Python environment at the repository root. To get started in a new directory, run the following commands.
+
+```sh
+git clone https://github.com/InfRec-Cardinal/AAAWorld.git
+cd AAAWorld
+python3 -m venv .venv
+. .venv/bin/activate
+```
+
+To try an automatic ranking before preparing builds or installing browser and model dependencies, replay the published scores. This prints the 11 reference models’ ranks as JSON. Use `qwen` or `trained` for the other reviewers.
+
+```sh
+python3 -m scoring.evaluate --judge gemini --demo
+```
+
+For human ratings, [try the sample playtest CSV](human.md#try-the-example).
+
+## Human ratings
+
+**Request reviewers for a Studio build.** Sign in to the [generation desk](https://bench.cardinal-agi.com/aaaworld/studio/), generate a game, open the completed run and apply for annotations. Enter the reviewer allocation and number of annotations you need. Save the receipt so staff can identify your build and assign the request. [Studio application API](../studio/README.md#api)
+
+**Compare a model you have already rated.** Save player ratings for your model’s first-round OpenCode builds as a CSV with `task_id,rater_id,ra`. Use a stable anonymous rater ID and the player’s Reference Attainment score (0–100 in steps of five). The local comparison uses aggregated reference distributions to estimate the new model’s human Elo. Use the [example CSV](examples/human_ratings.csv) to try the command, or see the [human rating guide](human.md) for the rating scale and eligibility.
+
+```sh
+python3 -m pip install numpy
+python3 -m scoring.ladder_human --ratings runs/my-generator/human_ratings.csv \
+  --generator 'My Generator' --output runs/my-generator/human_elo.csv
+```
+
+The command writes the expanded human ranking to `runs/my-generator/human_elo.csv` and prints a JSON summary with your estimated rank, Elo and task coverage.
 
 ## Prepare a build manifest
 
-Run the commands from the repository root. Create one JSONL row per build. Use the exact task ID and tier from the [open-set catalog](../prompts/open-set.json), a unique build ID, and the generator and harness that produced it. Set `primary` to `true` for OpenCode first-round builds. Each track accepts one build per generator and task. For the full community evaluation, run your generator on all 135 prompts.
-
-This example assumes your generated game and its assets are in `runs/my-generator/builds/game-0034/`.
+For automatic review, put one game’s HTML entry and its assets under each task ID, such as `runs/my-generator/builds/game-0034/index.html`. If OpenCode produced these first-round games, generate the JSONL manifest in one command. It fills in the task IDs, tiers, build IDs and replay paths.
 
 ```sh
-mkdir -p runs/my-generator
-cat > runs/my-generator/manifest.jsonl <<'JSONL'
-{"instance_id":"my-generator-r1-game-0034","task_id":"game-0034","tier":"Easy","generator":"My Generator","round":1,"harness":"OpenCode","strategy":"Single-shot","primary":true,"local_entry":"builds/game-0034/index.html","replay":"replays/my-generator-r1-game-0034/replay.json"}
-JSONL
+python3 -m scoring.ladder_manifest --builds runs/my-generator/builds \
+  --generator 'My Generator' --harness OpenCode --output runs/my-generator/manifest.jsonl
 ```
 
-Paths are relative to the manifest. Use a separate replay directory for each build. A hosted build can provide `play_url` in place of `local_entry`.
+Supply the harness that produced your games. The primary ladder uses OpenCode. For the original generation setup, see [Run the historical agent harness](../generation/README.md#run-the-historical-agent-harness). Keep a separate run directory for each generator.
+
+For hosted games, existing replays or multi-round runs, you can also supply your own manifest. Each line describes one build. This is a complete example for `runs/my-generator/manifest.jsonl`.
+
+```json
+{"instance_id":"my-generator-r1-game-0034","task_id":"game-0034","tier":"Easy","generator":"My Generator","round":1,"harness":"OpenCode","strategy":"Single-shot","primary":true,"local_entry":"builds/game-0034/index.html","replay":"replays/my-generator-r1-game-0034/replay.json"}
+```
+
+Paths are relative to the manifest. A hosted entry can supply `play_url` in place of `local_entry`. Each track accepts one build per generator and task. Use the actual round, harness and revision strategy, setting `primary` to `true` only for first-round OpenCode builds.
+
+## Gemini GRA
+
+Use Gemini 4 Neon when you have an OpenRouter API key. The provider bills the account for the review. Set `OPENROUTER_API_KEY` in your terminal and [prepare your build manifest](#prepare-a-build-manifest).
+
+```sh
+python3 -m pip install -r scoring/requirements.txt
+python3 -m playwright install chromium
+python3 -m scoring.evaluate --judge gemini --manifest runs/my-generator/manifest.jsonl
+```
+
+Open `runs/my-generator/comparison/gemini/leaderboard_gemini.csv` for the ranking. The reviewer reads all 16 frames from your captured playthrough with high reasoning.
+
+## Qwen GRA
+
+Use the original Qwen3.5-35B-A3B reviewer on a Linux CUDA machine with enough memory for its BF16 weights. [Prepare your build manifest](#prepare-a-build-manifest).
+
+```sh
+python3 -m pip install -r scoring/requirements-local.txt
+python3 -m playwright install chromium
+python3 -m scoring.evaluate --judge qwen --manifest runs/my-generator/manifest.jsonl --device cuda:0
+```
+
+Open `runs/my-generator/comparison/qwen/leaderboard_qwen.csv`. The first run downloads any missing Qwen weights. Subsequent runs can reuse the model cache.
+
+## AAAWorld GRA
+
+Use the trained reviewer on the same class of Linux CUDA machine. The runner loads Qwen3.5-35B-A3B with the [released step-13000 adapter](https://huggingface.co/Lance1573/AAAWorld-GRA-35B-A3B). [Prepare your build manifest](#prepare-a-build-manifest).
+
+```sh
+python3 -m pip install -r scoring/requirements-local.txt
+python3 -m playwright install chromium
+python3 -m scoring.evaluate --judge trained --manifest runs/my-generator/manifest.jsonl --device cuda:0
+```
+
+Open `runs/my-generator/comparison/trained/leaderboard_trained.csv`. The base and trained Qwen reviewers use the same replay, frame limits and decoding settings.
+
+### Read your comparison
+
+In the reviewer’s CSV, find your generator and check its rank, Elo, number of scored tasks and number of opponents. Rankings are refitted with your model included, so compare scores **within that file**. Inspect `pair_means.csv` beside it for the number of tasks shared with each opponent, and `summary.json` for completion status. The command writes per-build scores under `runs/my-generator/scores/<judge>/`. Run it again with the same manifest to reuse captures and finished reviews. Add `--report-only` to refit from saved scores without calling the reviewer. For scripts, read the JSON printed to standard output. It includes `candidates`, `status` and the path to the leaderboard. Progress messages go to standard error.
 
 ## Capture once and score with three reviewers
 
-The local reviewers require Linux, CUDA and sufficient memory for BF16 Qwen3.5-35B-A3B. Gemini requires an OpenRouter API key in `OPENROUTER_API_KEY` or `GRA_API_KEY`. The following commands run the local reviewers sequentially on GPU 0.
+For all three GRA ladders on exactly the same valid builds, use the shared report below. The reference covers 1,053 builds and 3,159 valid judgments. The primary GRA rankings use 573 OpenCode first-round builds from 11 generators across 135 open tasks (30 Easy, 40 Medium, 50 Hard and 15 Challenge). The other 480 builds are grouped by harness, round and revision strategy. Set `OPENROUTER_API_KEY` or `GRA_API_KEY` for Gemini. The local reviewers run sequentially on GPU 0.
 
 ```sh
 python3 -m pip install -r scoring/requirements-local.txt
@@ -79,4 +165,14 @@ python3 -m scoring.ladder_average --report "$REF" --human "$REF/human_elo.csv" \
   --output runs/leaderboard_average.csv
 ```
 
-To include a new generator, use the same command with `--report "$RUN/comparison"` and a human Overall Elo CSV for the expanded field. That file requires `generator` and `human_elo` columns. Use the same generator names across all four ladders. The command identifies generators missing any of the four ratings.
+To compute Average for your own model, run each GRA on the same manifest. The three runs share `scores/`. Use the same generator name in the [human Elo CSV](#human-ratings), then refit the three GRA rankings on the builds all three scored. Supply that report directory to the Average command.
+
+```sh
+RUN=runs/my-generator
+python3 -m scoring.ladder_report --manifest "$RUN/manifest.jsonl" --output "$RUN/scores" \
+  --reference scoring/reference/gamegen-gra-v1/task_scores.csv --report "$RUN/comparison/all-three"
+python3 -m scoring.ladder_average --report "$RUN/comparison/all-three" --human "$RUN/human_elo.csv" \
+  --output "$RUN/comparison/leaderboard_average.csv"
+```
+
+Open `runs/my-generator/comparison/leaderboard_average.csv` for your four-way result. The command lists generators missing any component. A local composite that includes an estimated human Elo is itself an estimate.

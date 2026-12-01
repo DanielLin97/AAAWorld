@@ -19,12 +19,21 @@ ELO_SCALE = 400 / math.log(10)
 SCOPE_FIELDS = ["scope", "round", "harness", "strategy"]
 RATING_FIELDS = ["protocol_id"] + SCOPE_FIELDS + ["status", "judge", "generator", "rank", "component", "component_rank",
                                 "elo", "mean_overall", "common_tasks", "opponents"]
-TASK_FIELDS = ["protocol_id", "run_status"] + SCOPE_FIELDS + ["build_strategy", "tier", "task_id", "generator", "instance_id", "common"] + [
-    f"{judge}_{field}" for judge in JUDGES for field in ("status", "overall")]
-COVERAGE_FIELDS = SCOPE_FIELDS + ["generator", "planned_builds", "planned_tasks", "common_builds",
-                                  "common_tasks"] + [
-    f"{judge}_{status}" for judge in JUDGES for status in ("valid", "invalid", "pending")]
+TASK_IDENTIFIERS = ["protocol_id", "run_status"] + SCOPE_FIELDS + ["build_strategy", "tier", "task_id", "generator", "instance_id", "common"]
+COVERAGE_IDENTIFIERS = SCOPE_FIELDS + ["generator", "planned_builds", "planned_tasks", "common_builds", "common_tasks"]
 PAIR_FIELDS = SCOPE_FIELDS + ["judge", "model_a", "model_b", "shared_tasks", "wins_a", "ties", "credit_a"]
+
+
+def task_fields(judges):
+    return TASK_IDENTIFIERS + [f"{judge}_{field}" for judge in judges for field in ("status", "overall")]
+
+
+def coverage_fields(judges):
+    return COVERAGE_IDENTIFIERS + [f"{judge}_{status}" for judge in judges for status in ("valid", "invalid", "pending")]
+
+
+TASK_FIELDS = task_fields(JUDGES)
+COVERAGE_FIELDS = coverage_fields(JUDGES)
 
 
 def result_for(root, build, judge):
@@ -129,7 +138,7 @@ def status_for(planned, common, pending):
     return "finished_with_invalid"
 
 
-def local_rows(manifest, root):
+def local_rows(manifest, root, judges=JUDGES):
     for line in manifest.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
@@ -137,13 +146,13 @@ def local_rows(manifest, root):
         row = {k: build[k] for k in ("round", "harness", "tier", "task_id", "generator", "instance_id")}
         row.update(protocol_id=PROTOCOL_ID, scope="primary" if build["primary"] else "secondary",
                    build_strategy=build["strategy"], strategy="R1" if build["primary"] else build["strategy"])
-        for judge in JUDGES:
+        for judge in judges:
             row[f"{judge}_status"], row[f"{judge}_overall"] = result_for(root, build, judge)
-        row["common"] = all(row[f"{j}_status"] == "valid" for j in JUDGES)
+        row["common"] = all(row[f"{judge}_status"] == "valid" for judge in judges)
         yield row
 
 
-def reference_rows(path):
+def reference_rows(path, judges=JUDGES):
     with path.open(encoding="utf-8", newline="") as stream:
         reader = csv.DictReader(stream)
         if not set(TASK_FIELDS) <= set(reader.fieldnames or []):
@@ -154,7 +163,7 @@ def reference_rows(path):
             common = all(row[f"{judge}_status"] == "valid" for judge in JUDGES)
             if row["common"] != str(common) or row["run_status"] == "final" and not common:
                 raise ValueError(f"{path}: inconsistent common-support status")
-            row["common"] = common
+            row["common"] = all(row[f"{judge}_status"] == "valid" for judge in judges)
             row["round"] = int(row["round"])
             for judge in JUDGES:
                 status = row[f"{judge}_status"]
@@ -170,11 +179,11 @@ def reference_rows(path):
             yield {key: row[key] for key in TASK_FIELDS}
 
 
-def collect(manifest, root, reference=None):
+def collect(manifest, root, reference=None, judges=JUDGES):
     scopes, seen, cells_seen = defaultdict(list), set(), set()
-    rows = local_rows(manifest, root)
+    rows = local_rows(manifest, root, judges) if manifest is not None else ()
     if reference:
-        rows = chain(reference_rows(reference), rows)
+        rows = chain(reference_rows(reference, judges), rows)
     for row in rows:
         key = tuple(row[k] for k in SCOPE_FIELDS)
         name = row["instance_id"]
@@ -203,22 +212,22 @@ def collect(manifest, root, reference=None):
             task = (detail["tier"], detail["task_id"])
             planned_tasks[model].add(task)
             counts[model]["planned_builds"] += 1
-            for judge in JUDGES:
+            for judge in judges:
                 status = detail[f"{judge}_status"]
                 counts[model][f"{judge}_{status}"] += 1
             if detail["common"]:
-                cells[model][task] = {judge: detail[f"{judge}_overall"] for judge in JUDGES}
+                cells[model][task] = {judge: detail[f"{judge}_overall"] for judge in judges}
                 counts[model]["common_builds"] += 1
             tasks.append(detail)
         common = sum(c["common_builds"] for c in counts.values())
-        pending = sum(c[f"{judge}_pending"] for c in counts.values() for judge in JUDGES)
+        pending = sum(c[f"{judge}_pending"] for c in counts.values() for judge in judges)
         status = status_for(len(builds), common, pending)
         for model in models:
             counts[model].update(planned_tasks=len(planned_tasks[model]), common_tasks=len(cells[model]))
             coverage.append({**scope, "generator": model,
-                             **{field: counts[model][field] for field in COVERAGE_FIELDS if
+                             **{field: counts[model][field] for field in coverage_fields(judges) if
                                 field not in (*SCOPE_FIELDS, "generator")}})
-        for judge in JUDGES:
+        for judge in judges:
             table, pair_rows, groups = rank_judge(judge, models, cells, scope, status)
             ratings.extend(table)
             pairs.extend(pair_rows)
@@ -229,10 +238,11 @@ def collect(manifest, root, reference=None):
     summary = {"protocol_id": PROTOCOL_ID, "generated_at": datetime.now(timezone.utc).isoformat(),
                "status": status_for(len(seen), total_common, total_pending), "planned_builds": len(seen),
                "common_builds": total_common, "pending_judgments": total_pending,
-               "invalid_judgments": sum(row[f"{judge}_invalid"] for row in coverage for judge in JUDGES),
+               "invalid_judgments": sum(row[f"{judge}_invalid"] for row in coverage for judge in judges),
                "reference_file": reference.name if reference else None,
-               "judges": list(JUDGES), "scopes": summaries,
-               "method": {"support": "Builds with valid predictions from all three judges.",
+               "judges": list(judges), "scopes": summaries,
+               "method": {"support": ("Builds with valid predictions from all three judges." if judges == JUDGES
+                                      else f"Builds with a valid prediction from {judges[0]}."),
                           "pair_credit": "Average win credit over shared tasks; ties count 0.5. Each observed pair has weight one.",
                           "model": "Bradley-Terry with zero-mean Gaussian log-strength prior.",
                           "log_strength_prior_sd": PRIOR_SD, "elo_center": 1500, "elo_scale": ELO_SCALE,
@@ -252,6 +262,21 @@ def write_csv(directory, name, fields, rows):
     Path(stream.name).replace(directory / name)
 
 
+def write_report(directory, summary, ratings, coverage, tasks, pairs):
+    judges = summary["judges"]
+    directory.mkdir(parents=True, exist_ok=True)
+    for judge in judges:
+        write_csv(directory, f"leaderboard_{judge}.csv", RATING_FIELDS, (r for r in ratings if r["judge"] == judge))
+    write_csv(directory, "coverage.csv", coverage_fields(judges), coverage)
+    fields = task_fields(judges)
+    write_csv(directory, "task_scores.csv", fields, ({k: r[k] for k in fields} for r in tasks))
+    write_csv(directory, "pair_means.csv", PAIR_FIELDS, pairs)
+    with NamedTemporaryFile("w", encoding="utf-8", dir=directory, delete=False) as stream:
+        json.dump(summary, stream, ensure_ascii=False, indent=2)
+        stream.write("\n")
+    Path(stream.name).replace(directory / "summary.json")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--manifest", type=Path, required=True)
@@ -260,16 +285,7 @@ def main():
     p.add_argument("--reference", type=Path, help="Completed task_scores.csv to refit together with new builds")
     args = p.parse_args()
     summary, ratings, coverage, tasks, pairs = collect(args.manifest, args.output, args.reference)
-    args.report.mkdir(parents=True, exist_ok=True)
-    for judge in JUDGES:
-        write_csv(args.report, f"leaderboard_{judge}.csv", RATING_FIELDS, (r for r in ratings if r["judge"] == judge))
-    write_csv(args.report, "coverage.csv", COVERAGE_FIELDS, coverage)
-    write_csv(args.report, "task_scores.csv", TASK_FIELDS, tasks)
-    write_csv(args.report, "pair_means.csv", PAIR_FIELDS, pairs)
-    with NamedTemporaryFile("w", encoding="utf-8", dir=args.report, delete=False) as stream:
-        json.dump(summary, stream, ensure_ascii=False, indent=2)
-        stream.write("\n")
-    Path(stream.name).replace(args.report / "summary.json")
+    write_report(args.report, summary, ratings, coverage, tasks, pairs)
     print(json.dumps({k: summary[k] for k in ("status", "planned_builds", "common_builds", "pending_judgments", "invalid_judgments")}))
 
 

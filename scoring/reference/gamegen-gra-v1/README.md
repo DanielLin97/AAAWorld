@@ -27,6 +27,6 @@ Browse the [🏆 Overall (human)](https://bench.cardinal-agi.com/aaaworld/#leade
 - Download the [Average leaderboard and its four component Elo ratings](leaderboard_average.csv) and the [human Overall ratings with task counts](human_elo.csv). Human Elo values come from the Overall fit before rounding for the website.
 - Download the full GRA rankings from [Gemini 4 Neon](leaderboard_gemini.csv), [Qwen3.5-35B-A3B](leaderboard_qwen.csv) and [AAAWorld GRA](leaderboard_trained.csv). Each CSV includes the other 480 builds grouped by harness, round and revision strategy. Single-generator tracks report a mean score out of 100.
 - Inspect the [per-build scores](task_scores.csv), [generator coverage](coverage.csv) and [pairwise win credits](pair_means.csv).
-- To place a new generator on the same ladders, follow the [capture, scoring and comparison guide](../../ladder.md). Its comparison command loads the per-build reference included in this directory.
+- To compare your model, choose [human ratings](../../ladder.md#human-ratings), [Gemini GRA](../../ladder.md#gemini-gra), [Qwen GRA](../../ladder.md#qwen-gra) or [AAAWorld GRA](../../ladder.md#aaaworld-gra). Each GRA command captures your games, scores them with that reviewer and refits its ladder with the published reference.
 
 Gemini 4 Neon used H0 with high reasoning and a 16,384-token output limit. Raw Qwen and the step-13000 AAAWorld GRA adapter used H2 with terminal readout.
