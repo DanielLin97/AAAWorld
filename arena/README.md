@@ -2,6 +2,8 @@
 
 [Play on AAAWorld](https://bench.cardinal-agi.com/aaaworld/arena/). Load both games, start the shared 30-second timer, then click inside either pane to take control. On touch devices, tap a pane or its control button, then use the on-screen keys and the game’s own controls. Vote A, B, or draw to reveal both models. A result has a public permalink and a PNG match card. Browsers with file sharing open their share sheet. Other browsers download the card.
 
+To try a named model, open the [Wiki Model Arena](https://www.cardinal-agi.com/benchmark/aaaworld-wiki#arena). Choose **View details** where the game row meets the model column, then **Play now**. Guests can play immediately. To submit a rating, sign in, enable recording and play for at least one minute.
+
 ## Run locally
 
 Requires Python 3.9+ and internet access for the published games.
