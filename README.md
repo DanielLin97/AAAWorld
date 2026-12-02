@@ -1,10 +1,21 @@
 # AAAWorld
 
-Generate playable games from 135 open-set tasks, compare revision strategies, and evaluate the resulting HTML builds with Auto or a Game Review Agent (GRA).
+<p align="center">
+  <a href="https://arxiv.org/pdf/2611.38800"><img src="https://img.shields.io/badge/Paper-PDF-B31B1B?style=flat-square" alt="Paper PDF"></a>
+  <a href="https://arxiv.org/abs/2611.38800"><img src="https://img.shields.io/badge/arXiv-2611.38800-B31B1B?style=flat-square&amp;logo=arxiv&amp;logoColor=white" alt="arXiv 2611.38800"></a>
+  <a href="https://huggingface.co/papers/2611.38800"><img src="https://img.shields.io/badge/Hugging%20Face-Paper-FFD21E?style=flat-square&amp;logo=huggingface&amp;logoColor=white" alt="Hugging Face Paper"></a>
+  <a href="https://huggingface.co/datasets/Lance1573/AAAWorld-Open-Set"><img src="https://img.shields.io/badge/Open%20Set-135%20tasks-FFD21E?style=flat-square&amp;logo=huggingface&amp;logoColor=white" alt="Hugging Face open-set dataset"></a>
+  <a href="https://huggingface.co/Lance1573/AAAWorld-GRA-35B-A3B"><img src="https://img.shields.io/badge/GRA-Weights-FFD21E?style=flat-square&amp;logo=huggingface&amp;logoColor=white" alt="Hugging Face GRA weights"></a>
+  <a href="https://modelscope.cn/collections/InfRec-Cardinal/AAAWorld"><img src="assets/modelscope-badge.svg" alt="AAAWorld collection on ModelScope"></a>
+</p>
+<p align="center">
+  <a href="https://bench.cardinal-agi.com/aaaworld/"><img src="https://img.shields.io/badge/Project%20Page-2088A2?style=flat-square&amp;logo=googlechrome&amp;logoColor=white" alt="Project page"></a>
+  <a href="https://bench.cardinal-agi.com/aaaworld/arena/"><img src="https://img.shields.io/badge/Blind%20Play%20Arena-206A60?style=flat-square" alt="Blind Play Arena"></a>
+  <a href="https://www.cardinal-agi.com/benchmark/aaaworld-wiki#arena"><img src="https://img.shields.io/badge/Wiki%20Model%20Arena-365D9A?style=flat-square" alt="Wiki Model Arena"></a>
+  <a href="https://bench.cardinal-agi.com/aaaworld/studio/"><img src="https://img.shields.io/badge/Generation%20Desk-7042C1?style=flat-square" alt="Generation desk"></a>
+</p>
 
-[Project site](https://bench.cardinal-agi.com/aaaworld/) · [Blind Play Arena](https://bench.cardinal-agi.com/aaaworld/arena/) · [Wiki Model Arena](https://www.cardinal-agi.com/benchmark/aaaworld-wiki#arena) · [Generation desk](https://bench.cardinal-agi.com/aaaworld/studio/)
-
-The [AAAWorld collection on ModelScope](https://modelscope.cn/collections/InfRec-Cardinal/AAAWorld) hosts the 135 open-set tasks and the trained GRA adapter. You can also download the [open-set dataset](https://huggingface.co/datasets/Lance1573/AAAWorld-Open-Set) and [GRA weights](https://huggingface.co/Lance1573/AAAWorld-GRA-35B-A3B) from Hugging Face.
+Generate playable games from 135 open-set tasks, compare revision strategies, and evaluate the resulting HTML builds with Auto or a Game Review Agent (GRA). The open-set prompts and trained GRA adapter are available on Hugging Face and ModelScope.
 
 ## Evaluate your model
 
